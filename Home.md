@@ -45,7 +45,7 @@ graph TD
     Controlador[TXT Controller] --> M1
     Controlador --> M2
     Controlador --> M3
-    Controlador --> Válvula
+    Controlador --> Valvula
 
 ## 🔹 Ciclo de recogida
 
