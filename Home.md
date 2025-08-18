@@ -41,7 +41,7 @@ graph TD
     Fuente9V[Fuente 9V] --> M1[M1 Motor rotativo]
     Fuente9V --> M2[M2 Motor horizontal]
     Fuente9V --> M3[M3 Motor vertical]
-    Fuente9V --> Válvula[Válvula 3/2 - 9V]
+    Fuente9V --> Valvula[Valvula 3/2 - 9V]
     Controlador[TXT Controller] --> M1
     Controlador --> M2
     Controlador --> M3
