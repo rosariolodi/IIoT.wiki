@@ -47,7 +47,6 @@ graph TD
     Controlador --> M3
     Controlador --> Valvula
 
-🔹 Ciclo de recogida
 
 sequenceDiagram
     participant U as Usuario
@@ -61,7 +60,6 @@ sequenceDiagram
     C->>V: Activar succión
     C->>M: Subir eje vertical
 
- 🔹 Ciclo de depósito
 
 sequenceDiagram
     participant C as Controlador
