@@ -34,41 +34,29 @@ Su objetivo es **recoger, transportar y depositar** piezas utilizando componente
 5. **Retorno:** vuelve a la posición inicial o espera la siguiente orden.  
 
 
-## Esquema eléctrico (simplificado 9 V)
+## 📊 Diagramas de secuencia
 
+### 🔹 Ciclo de recogida
 ```mermaid
-graph TD
-    Fuente9V[Fuente 9V] --> M1[M1 Motor rotativo]
-    Fuente9V --> M2[M2 Motor horizontal]
-    Fuente9V --> M3[M3 Motor vertical]
-    Fuente9V --> Valvula[Valvula 3/2 - 9V]
-    Controlador[TXT Controller] --> M1
-    Controlador --> M2
-    Controlador --> M3
-    Controlador --> Valvula
-
-
 sequenceDiagram
     participant U as Usuario
     participant C as Controlador
     participant M as Motores
-    participant V as Válvula
+    participant V as Valvula
 
     U->>C: Inicia programa
     C->>M: Mover a posición de recogida
     C->>M: Bajar eje vertical
     C->>V: Activar succión
     C->>M: Subir eje vertical
-
-
 sequenceDiagram
     participant C as Controlador
     participant M as Motores
-    participant V as Válvula
+    participant V as Valvula
     participant U as Usuario
 
     C->>M: Mover a posición de depósito
     C->>M: Bajar eje vertical
     C->>V: Desactivar succión
     C->>M: Subir eje vertical
-    C->>U: Reportar "pieza depositada"
+    C->>U: Reportar pieza depositada
