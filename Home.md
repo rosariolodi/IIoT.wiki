@@ -49,3 +49,19 @@ sequenceDiagram
     C->>M: Bajar eje vertical
     C->>V: Activar succión
     C->>M: Subir eje vertical
+```
+### 🔹 Ciclo de depósito
+```mermaid
+sequenceDiagram
+    participant C as Controlador
+    participant M as Motores
+    participant V as Valvula
+    participant U as Usuario
+
+    C->>M: Mover a posicion de deposito
+    C->>M: Bajar eje vertical
+    C->>V: Desactivar succion
+    C->>M: Subir eje vertical
+    C->>U: Reportar pieza depositada
+```
+
