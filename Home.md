@@ -49,14 +49,3 @@ sequenceDiagram
     C->>M: Bajar eje vertical
     C->>V: Activar succión
     C->>M: Subir eje vertical
-sequenceDiagram
-    participant C as Controlador
-    participant M as Motores
-    participant V as Valvula
-    participant U as Usuario
-
-    C->>M: Mover a posición de depósito
-    C->>M: Bajar eje vertical
-    C->>V: Desactivar succión
-    C->>M: Subir eje vertical
-    C->>U: Reportar pieza depositada
