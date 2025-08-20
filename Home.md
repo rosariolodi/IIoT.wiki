@@ -65,3 +65,8 @@ sequenceDiagram
     C->>U: Reportar pieza depositada
 ```
 
+## Paso a paso de construcción
+
+### 🔹 Paso 1 — Base
+Se instaló la **placa perforada** como soporte principal.  
+Aquí se fijaron los perfiles y las primeras guías.  
