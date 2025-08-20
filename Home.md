@@ -12,6 +12,7 @@ Su objetivo es **recoger, transportar y depositar** piezas utilizando componente
 - Eje lineal horizontal (carro deslizante).  
 - Eje lineal vertical (guía con motor).  
 - Motores con encoder (M1, M2, M3).  
+- Interruptores de límite.
 - Placa base y perfiles Fischertechnik.  
 
 ### 🔹 Sistema de vacío
@@ -112,6 +113,7 @@ Vista final del robot con todos los ejes y conexiones montadas.
 - **Copa de succión:** toma la pieza al activarse el vacío y la libera cuando la válvula cambia de posición.  
 - **Mangueras azules:** transportan la presión negativa desde la válvula hasta la copa.  
 - **Controlador Fischertechnik:** gestiona señales a motores y válvula, siguiendo el programa definido.  
+- **Sensores de límite:** Cuando el eje Z llega arriba, presiona el botón, luego el controlador recibe la señal y sabe que llegó al máximo recorrido y se ejecuta la acción de volver a bajar.
 
 ## Video de operación
 Aquí se observa el ciclo de trabajo: recogida, traslado y depósito de la pieza.  
