@@ -70,37 +70,38 @@ sequenceDiagram
 ### 🔹 Paso 1 — Base
 Se instaló la **placa perforada** como soporte principal.  
 Aquí se fijaron los perfiles y las primeras guías.  
-![Base](images/IMG_0220.JPEG)
+![Base](https://github.com/user-attachments/assets/b2f612b2-b9c2-4b06-b3d7-7937de2107b2)
+
 
 ### 🔹 Paso 2 — Eje vertical
 Se montaron los **perfiles de aluminio con cremallera roja** y guías deslizantes.  
-Este eje permite subir y bajar el gripper.  
-![Eje vertical](images/IMG_0218.JPEG)
+Este eje permite subir y bajar el gripper.
+![Eje vertical](https://github.com/user-attachments/assets/37479473-bb47-49bd-b602-892a7ba1a099)
 
 ### 🔹 Paso 3 — Ensamblaje parcial
-En este punto ya estaban ensamblados el eje vertical y parte de la transmisión con engranajes.  
-![Montaje intermedio](images/IMG_0219.JPEG)
+En este punto ya estaban ensamblados el eje vertical y parte de la transmisión con engranajes.
+![Montaje intermedio](https://github.com/user-attachments/assets/7bf3c29a-0a44-4afb-be1a-6d501be932fd)
 
 ### 🔹 Paso 4 — Transmisión y engranajes
 Se añadieron engranajes de gran diámetro para acoplar el motor de rotación con la plataforma.  
-Esto permite que todo el brazo gire.  
-![Engranajes](images/IMG_0230.JPEG)
+Esto permite que todo el brazo gire.
+![Engranajes](https://github.com/user-attachments/assets/0bd73346-0db6-4a6a-9276-000c7c790138)
 
 ### 🔹 Paso 5 — Neumática
 Se instalaron los **cilindros neumáticos** y la **válvula 3/2**.  
 El cableado azul corresponde a las mangueras de vacío que alimentan la copa de succión.  
-![Neumática](images/IMG_0236.JPEG)
+![Neumática](https://github.com/user-attachments/assets/54fe2291-be83-41fb-9271-e047b2659a87)
 
 ### 🔹 Paso 6 — Copa de succión
 Se fijó la **copa de succión blanca** en el extremo del eje horizontal.  
-Esta es la encargada de agarrar piezas al generar presión negativa.  
-![Copa de succión](images/IMG_0238.JPEG)
+Esta es la encargada de agarrar piezas al generar presión negativa. 
+![Copa de succión](https://github.com/user-attachments/assets/280f08cf-eb3e-4794-9cef-26b86ec78b69)
 
 ### 🔹 Paso 7 — Robot final armado
-Vista final del robot con todos los ejes y conexiones montadas.  
-![Vista final 1](images/IMG_0237.JPEG)  
-![Vista final 2](images/IMG_0239.JPEG)  
-![Vista final 3](images/IMG_0240.JPEG)
+Vista final del robot con todos los ejes y conexiones montadas. 
+![Vista final 1](https://github.com/user-attachments/assets/0fc35e27-314e-4439-911d-46ce87e6eac7) 
+![Vista final 2](https://github.com/user-attachments/assets/bc86f71b-76f0-4465-b6d0-e345db813210)
+![Vista final 3](https://github.com/user-attachments/assets/ed1110f4-ad7c-46b5-a32a-71b4f91b6d1e)
 
 ## Funcionamiento de cada pieza
 
@@ -115,7 +116,8 @@ Vista final del robot con todos los ejes y conexiones montadas.
 ## Video de operación
 Aquí se observa el ciclo de trabajo: recogida, traslado y depósito de la pieza.  
 
-![Video demostración](images/IMG_0228.MP4)
+https://github.com/user-attachments/assets/632a10a0-4857-49fb-9363-22254e4cf8ec
+
 
 ## Diagrama de secuencia — Ciclo completo
 
