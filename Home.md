@@ -35,7 +35,7 @@ Su objetivo es **recoger, transportar y depositar** piezas utilizando componente
 5. **Retorno:** vuelve a la posición inicial o espera la siguiente orden.  
 
 
-## 📊 Diagramas de secuencia
+## Diagramas de secuencia
 
 ### 🔹 Ciclo de recogida
 ```mermaid
