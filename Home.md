@@ -115,9 +115,9 @@ Vista final del robot con todos los ejes y conexiones montadas.
 ## Video de operación
 Aquí se observa el ciclo de trabajo: recogida, traslado y depósito de la pieza.  
 
-![Video demostración](videos/IMG_0228.MP4)
+![Video demostración](images/IMG_0228.MP4)
 
-## 📊 Diagrama de secuencia — Ciclo completo
+## Diagrama de secuencia — Ciclo completo
 
 ```mermaid
 sequenceDiagram
