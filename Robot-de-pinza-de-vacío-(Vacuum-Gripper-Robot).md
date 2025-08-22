@@ -56,7 +56,7 @@ La siguiente tabla presenta los requerimientos funcionales (RF) y no funcionales
 | RNF-06 | No funcional | Regulaciones de seguridad| Debe cumplir con principios básicos de ISO 13849 (seguridad en maquinaria). | Alta      | Garantiza prácticas seguras en ambientes educativos.                           | Alta: posible integrar paros de emergencia.    | Recursos limitados en kits estándar. | Botón de paro, protecciones mecánicas.       | Asegura cumplimiento de normas básicas.       |
 
 
-## Diseño arquitectura Vacuum Gripper (9) fischertechnik
+## Diseño arquitectura Vacuum Gripper (9v) fischertechnik
 
 ## Descripción general
 El robot de vacío de Fischertechnik es un manipulador educativo que integra **tres ejes de movimiento** (rotativo, lineal horizontal y lineal vertical) junto con un **gripper neumático de vacío**.  
@@ -173,12 +173,6 @@ Vista final del robot con todos los ejes y conexiones montadas.
 - **Controlador Fischertechnik:** gestiona señales a motores y válvula, siguiendo el programa definido.  
 - **Sensores de límite:** Cuando el eje Z llega arriba, presiona el botón, luego el controlador recibe la señal y sabe que llegó al máximo recorrido y se ejecuta la acción de volver a bajar.
 
-## Conclusiones
-
-El desarrollo del robot de vacío permitió reproducir un proceso industrial de manipulación de piezas en un entorno académico, aplicando principios de automatización, neumática y control. A pesar de los desafíos encontrados —como la ausencia de fichas específicas, las dificultades para conectar sensores y actuadores, el uso de un controlador antiguo (ROBO TX) con software y cable limitados, y la restricción de tiempo y recursos en el laboratorio— el equipo logró diseñar, construir y programar un sistema funcional. Estos retos fortalecieron la capacidad de adaptación, la resolución de problemas y el trabajo colaborativo, lo que demuestra la pertinencia del proyecto como experiencia formativa.
-
-Como proyección futura, el proyecto abre la posibilidad de integrar un controlador más moderno que facilite la programación, añadir sensores adicionales como visión artificial o RFID para aumentar la autonomía, y migrar hacia plataformas de software actuales como CODESYS o ROS educativo, ampliando así las funcionalidades y escalabilidad del sistema. Además, se propone documentar de forma más detallada el montaje y la programación para que este trabajo pueda ser replicado y mejorado en futuros proyectos académicos.
-
 ## Retos presentados
 
 Durante el desarrollo se enfrentaron diversos desafíos que enriquecieron el aprendizaje:
@@ -192,6 +186,14 @@ Durante el desarrollo se enfrentaron diversos desafíos que enriquecieron el apr
 - Disponibilidad de tiempo y recursos en el laboratorio: la imposibilidad de retirar los kits y la coincidencia con clases en el mismo salón dificultaron el acceso a fichas y el avance continuo del montaje.
 
 Estos retos, aunque fueron significativos, fortalecieron el desarrollo del proyecto y permitieron valorar la importancia de la planificación, creatividad y perseverancia en entornos de ingeniería.
+
+## Conclusiones
+
+El desarrollo del robot de vacío permitió reproducir un proceso industrial de manipulación de piezas en un entorno académico, aplicando principios de automatización, neumática y control. A pesar de los desafíos encontrados —como la ausencia de fichas específicas, las dificultades para conectar sensores y actuadores, el uso de un controlador antiguo (ROBO TX) con software y cable limitados, y la restricción de tiempo y recursos en el laboratorio— el equipo logró diseñar, construir y programar un sistema funcional. Estos retos fortalecieron la capacidad de adaptación, la resolución de problemas y el trabajo colaborativo, lo que demuestra la pertinencia del proyecto como experiencia formativa.
+
+Como proyección futura, el proyecto abre la posibilidad de integrar un controlador más moderno que facilite la programación, añadir sensores adicionales como visión artificial o RFID para aumentar la autonomía, y migrar hacia plataformas de software actuales como CODESYS o ROS educativo, ampliando así las funcionalidades y escalabilidad del sistema. Además, se propone documentar de forma más detallada el montaje y la programación para que este trabajo pueda ser replicado y mejorado en futuros proyectos académicos.
+
+
 
 ## Video de operación
 Aquí se observa el ciclo de trabajo: recogida, traslado y depósito de la pieza.  
