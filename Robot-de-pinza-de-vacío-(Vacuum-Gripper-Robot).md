@@ -60,7 +60,7 @@ La siguiente tabla presenta los requerimientos funcionales (RF) y no funcionales
 
 ## Descripción general
 El robot de vacío de Fischertechnik es un manipulador educativo que integra **tres ejes de movimiento** (rotativo, lineal horizontal y lineal vertical) junto con un **gripper neumático de vacío**.  
-Su objetivo es **recoger, transportar y depositar** piezas utilizando componentes modulares de Fischertechnik con una alimentación de **9 V DC**, ideal para entornos académicos y de investigación.
+Su objetivo es **recoger, transportar y depositar** piezas utilizando componentes modulares de Fischertechnik con una alimentación de **9 V DC**, ideal para entornos académicos y de investigación. [9][10]
 
 
 ## Componentes principales
@@ -90,7 +90,7 @@ Su objetivo es **recoger, transportar y depositar** piezas utilizando componente
 2. **Recogida:** se desplaza hasta la posición de la pieza, baja el eje vertical y activa la válvula de vacío.  
 3. **Transporte:** eleva la pieza y mueve los ejes rotativo y horizontal hasta el destino.  
 4. **Depósito:** baja el eje vertical, desactiva el vacío y libera la pieza.  
-5. **Retorno:** vuelve a la posición inicial o espera la siguiente orden.  
+5. **Retorno:** vuelve a la posición inicial o espera la siguiente orden.  [9][10]
 
 
 ## Diagramas de secuencia
@@ -171,7 +171,7 @@ Vista final del robot con todos los ejes y conexiones montadas.
 - **Copa de succión:** toma la pieza al activarse el vacío y la libera cuando la válvula cambia de posición.  
 - **Mangueras azules:** transportan la presión negativa desde la válvula hasta la copa.  
 - **Controlador Fischertechnik:** gestiona señales a motores y válvula, siguiendo el programa definido.  
-- **Sensores de límite:** Cuando el eje Z llega arriba, presiona el botón, luego el controlador recibe la señal y sabe que llegó al máximo recorrido y se ejecuta la acción de volver a bajar.
+- **Sensores de límite:** Cuando el eje Z llega arriba, presiona el botón, luego el controlador recibe la señal y sabe que llegó al máximo recorrido y se ejecuta la acción de volver a bajar. [9]
 
 ## Retos presentados
 
@@ -628,4 +628,8 @@ En el desarrollo de este proyecto se siguieron principios y normas reconocidas e
 
 [7] ISO/IEC/IEEE 29148:2018, *Systems and software engineering – Life cycle processes – Requirements engineering*, ISO/IEC/IEEE, 2018. 
 
-[8] G. Mantriota, "Theoretical model of the grasp with vacuum gripper," Mechanism and Machine Theory, vol. 42, no. 1, pp. 2–17, Jan. 2007. 
+[8] G. Mantriota, "Theoretical model of the grasp with vacuum gripper," Mechanism and Machine Theory, vol. 42, no. 1, pp. 2–17, Jan. 2007.
+ 
+[9] A. Singh, Guidelines for the design of robotic gripping systems, Technical Report, 2010.
+
+[10] F. Gabriel, M. Fahning, J. Meiners, F. Dietrich, and K. Dröder, "Modeling of vacuum grippers for the design of energy efficient vacuum-based handling processes," Production Engineering, vol. 14, no. 5, pp. 545–554, 2020.
