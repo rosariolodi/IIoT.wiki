@@ -164,7 +164,7 @@ Vista final del robot con todos los ejes y conexiones montadas.
 
 ## Funcionamiento de cada pieza
 
-- **Motores eléctricos (rojo/azul):** generan movimiento en cada eje.  
+- **Motores eléctricos (rojo):** generan movimiento en cada eje.  
 - **Cremalleras y engranajes rojos:** convierten la rotación de los motores en traslación.  
 - **Perfiles de aluminio y guías lineales:** aseguran precisión en los movimientos verticales y horizontales.  
 - **Válvula 3/2 (eléctrica a 9 V):** abre o cierra el paso de aire/vacío hacia la copa.  
