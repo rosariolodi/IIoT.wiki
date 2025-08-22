@@ -141,3 +141,364 @@ sequenceDiagram
     C->>M: Subir eje Z
     C->>U: Reportar "pieza depositada"
 ```
+
+## Código en CODESYS (ST)
+
+```iecst
+
+{********** CONSTANTES Y GLOBALES **********}
+VAR_GLOBAL CONSTANT
+    (* Motores *)
+    M_BASE : INT := 1;
+    M_X    : INT := 2;
+    M_Z    : INT := 3;
+
+    (* Entradas digitales *)
+    I_FC_Z_SUP : INT := 1;   (* fin de carrera superior eje Z *)
+    I_BTN_BASE : INT := 2;   (* botón base *)
+    I_BTN_X    : INT := 3;   (* botón eje X *)
+
+    (* Salida digital *)
+    O_VALVULA  : INT := 1;   (* válvula de vacío *)
+
+    (* Configuración *)
+    USE_TOGGLE    : BOOL := TRUE;      (* TRUE=toggle/long-press *)
+    LONG_PRESS_MS : TIME := T#800ms;   (* tiempo de long-press *)
+    SPEED_MOVE    : INT  := 80;        (* velocidad motores *)
+    DIR_BASE_DEF  : INT  := +1;
+    DIR_X_DEF     : INT  := +1;
+END_VAR
+
+VAR_GLOBAL
+    (* Variables a mapear en I/O Mapping o Visualización *)
+    DI       : ARRAY[1..8] OF BOOL := FALSE;   (* Entradas Ix *)
+    DO_      : ARRAY[1..8] OF BOOL := FALSE;   (* Salidas Ox *)
+    AO_Motor : ARRAY[1..3] OF INT  := 0;       (* Velocidades -100..+100 *)
+END_VAR
+
+{********** FUNCIONES **********}
+
+FUNCTION ReadDIN : BOOL
+VAR_INPUT ch : INT; END_VAR
+CASE ch OF
+    1: ReadDIN := DI[1];
+    2: ReadDIN := DI[2];
+    3: ReadDIN := DI[3];
+ELSE ReadDIN := FALSE;
+END_CASE
+
+FUNCTION WriteDOUT
+VAR_INPUT ch : INT; val : BOOL; END_VAR
+CASE ch OF
+    1: DO_[1] := val;
+    2: DO_[2] := val;
+    3: DO_[3] := val;
+END_CASE
+
+FUNCTION MotorOn
+VAR_INPUT m_ch : INT; direction : INT; speed : INT; END_VAR
+VAR sgn, spd : INT;
+END_VAR
+sgn := SEL(direction >= 0, 1, -1);
+spd := LIMIT(0, speed, 100);
+AO_Motor[m_ch] := sgn * spd;
+
+FUNCTION MotorOff
+VAR_INPUT m_ch : INT; END_VAR
+AO_Motor[m_ch] := 0;
+
+FUNCTION DebounceRead : BOOL
+VAR_INPUT Raw : BOOL; TDebounce : TIME := T#30ms; END_VAR
+VAR tonDb : TON; END_VAR
+IF Raw THEN tonDb(IN := TRUE, PT := TDebounce) ELSE tonDb(IN := FALSE, PT := TDebounce) END_IF;
+DebounceRead := tonDb.Q;
+
+FUNCTION Vacio_On
+WriteDOUT(ch := O_VALVULA, val := TRUE);
+
+FUNCTION Vacio_Off
+WriteDOUT(ch := O_VALVULA, val := FALSE);
+
+{********** FB TOGGLE/LONG-PRESS **********}
+FUNCTION_BLOCK FB_ToggleBtn
+VAR_INPUT
+    Raw       : BOOL;
+    LongPress : TIME := T#800ms;
+    InitDir   : INT  := 1;
+END_VAR
+VAR_OUTPUT
+    IsRunning : BOOL;
+    Dir       : INT;
+END_VAR
+VAR
+    rTrig, fTrig : R_TRIG;
+    tonPress     : TON;
+    pressed      : BOOL;
+    initDone     : BOOL := FALSE;
+END_VAR
+
+IF NOT initDone THEN
+    Dir := SEL(InitDir >= 0, 1, -1);
+    initDone := TRUE;
+END_IF;
+
+rTrig(CLK := Raw);
+IF rTrig.Q THEN
+    pressed := TRUE;
+    tonPress(IN := TRUE, PT := LongPress);
+END_IF;
+
+fTrig(CLK := Raw);
+IF fTrig.Q THEN
+    tonPress(IN := FALSE);
+    IF pressed THEN
+        IF tonPress.Q THEN
+            Dir := -Dir;
+            IsRunning := TRUE;
+        ELSE
+            IsRunning := NOT IsRunning;
+        END_IF;
+    END_IF;
+    pressed := FALSE;
+END_IF;
+
+{********** FB MOVE UNTIL **********}
+FUNCTION_BLOCK FB_MoveUntil
+VAR_INPUT
+    Start   : BOOL;
+    Cond    : BOOL;
+    Timeout : TIME := T#6s;
+    Speed   : INT  := 80;
+    MCh     : INT;
+    Dir     : INT := 1;
+END_VAR
+VAR_OUTPUT
+    Busy  : BOOL;
+    Done  : BOOL;
+    Error : BOOL;
+END_VAR
+VAR tonTo : TON; END_VAR
+
+IF Start AND NOT Busy THEN
+    Busy := TRUE;
+END_IF;
+
+IF Busy THEN
+    MotorOn(m_ch := MCh, direction := Dir, speed := Speed);
+    tonTo(IN := TRUE, PT := Timeout);
+
+    IF Cond THEN
+        Busy := FALSE; Done := TRUE;
+    ELSIF tonTo.Q THEN
+        Busy := FALSE; Error := TRUE;
+    END_IF;
+ELSE
+    tonTo(IN := FALSE);
+    MotorOff(MCh);
+END_IF;
+
+{********** PROGRAMA PRINCIPAL **********}
+PROGRAM PLC_PRG
+VAR
+    initDone    : BOOL := FALSE;
+    runManual   : BOOL := FALSE;
+    homingStart : BOOL := FALSE;
+
+    zsup_db     : BOOL;
+    btnBase_db  : BOOL;
+    btnX_db     : BOOL;
+
+    fbBase : FB_ToggleBtn(InitDir := DIR_BASE_DEF);
+    fbX    : FB_ToggleBtn(InitDir := DIR_X_DEF);
+    fbHomeZ : FB_MoveUntil(MCh := M_Z, Dir := +1, Speed := SPEED_MOVE);
+END_VAR
+
+(* Entradas con debounce *)
+zsup_db    := DebounceRead(ReadDIN(I_FC_Z_SUP));
+btnBase_db := DebounceRead(ReadDIN(I_BTN_BASE));
+btnX_db    := DebounceRead(ReadDIN(I_BTN_X));
+
+(* Inicialización y homing Z *)
+IF NOT initDone THEN
+    Vacio_Off();
+    initDone := TRUE;
+    homingStart := NOT zsup_db;
+END_IF;
+
+IF homingStart THEN
+    fbHomeZ(Start := TRUE, Cond := zsup_db);
+    IF fbHomeZ.Done THEN
+        homingStart := FALSE;
+        runManual := TRUE;
+    ELSIF fbHomeZ.Error THEN
+        MotorOff(M_Z);
+        runManual := FALSE;
+    END_IF;
+END_IF;
+
+(* Control manual *)
+IF runManual THEN
+    IF USE_TOGGLE THEN
+        fbBase(Raw := btnBase_db, LongPress := LONG_PRESS_MS);
+        fbX(Raw := btnX_db, LongPress := LONG_PRESS_MS);
+
+        IF fbBase.IsRunning THEN MotorOn(M_BASE, fbBase.Dir, SPEED_MOVE) ELSE MotorOff(M_BASE) END_IF;
+        IF fbX.IsRunning   THEN MotorOn(M_X,    fbX.Dir,    SPEED_MOVE) ELSE MotorOff(M_X)    END_IF;
+    ELSE
+        IF btnBase_db THEN MotorOn(M_BASE, DIR_BASE_DEF, SPEED_MOVE) ELSE MotorOff(M_BASE) END_IF;
+        IF btnX_db    THEN MotorOn(M_X,    DIR_X_DEF,    SPEED_MOVE) ELSE MotorOff(M_X)    END_IF;
+    END_IF;
+
+    IF NOT zsup_db THEN MotorOn(M_Z, +1, SPEED_MOVE) ELSE MotorOff(M_Z) END_IF;
+END_IF;
+```
+## Diagramas de código
+### Flujo general
+```mermaid
+flowchart TB
+  A([Arranque]) --> B[Init Vacio_Off]
+  B --> C{Check FC_Z_SUP}
+  C -- No --> D[Homing Z move_until]
+  D -->|OK| E[runManual TRUE]
+  D -->|Timeout/Error| Z[Error STOP]
+  C -- Yes --> E
+
+  subgraph Manual
+    E --> F{USE_TOGGLE}
+    F -- Yes --> G[ToggleBtn update BASE/X]
+    F -- No --> H[Hold-to-run BASE/X]
+
+    G --> I{BASE running}
+    I -- Yes --> J[MotorOn M_BASE]
+    I -- No --> K[MotorOff M_BASE]
+
+    G --> L{X running}
+    L -- Yes --> M[MotorOn M_X]
+    L -- No --> N[MotorOff M_X]
+
+    E --> O{Check FC_Z_SUP}
+    O -- No --> P[MotorOn M_Z]
+    O -- Yes --> Q[MotorOff M_Z]
+  end
+```
+* Arranque: el sistema inicia apagando la válvula (Vacio_Off).
+
+* Chequeo inicial: revisa si el fin de carrera superior (FC_Z_SUP) está activo.
+
+> * Si NO → ejecuta el homing del eje Z (subir hasta topar).
+
+> * Si el homing termina OK → activa el modo manual (runManual).
+
+> * Si hay timeout/error → se detiene todo y queda en error.
+
+> * Si SÍ (ya estaba arriba) → pasa directo a modo manual.
+
+* Modo Manual:
+
+> * Según la variable USE_TOGGLE, el control se hace en dos formas:
+
+> * Hold-to-run: el motor funciona mientras mantienes el botón.
+
+> * Toggle + long-press: un click enciende/apaga, un long-press invierte la dirección.
+
+* En cualquier caso:
+
+> * Botón Base → controla motor de la base.
+
+> * Botón X → controla motor del eje X.
+
+> * Eje Z → siempre sube hasta que el fin de carrera superior se active (seguridad).
+### Secuencia
+```mermaid
+sequenceDiagram
+    participant BTN_BASE as Botón Base
+    participant BTN_X as Botón X
+    participant FCZ as FC Superior Z
+    participant LOG as PLC_PRG
+    participant M_BASE as Motor Base
+    participant M_X as Motor X
+    participant M_Z as Motor Z
+
+    BTN_BASE->>LOG: Debounced
+    LOG->>LOG: ToggleBtn BASE update
+    BTN_X->>LOG: Debounced
+    LOG->>LOG: ToggleBtn X update
+
+    alt BASE activo
+        LOG->>M_BASE: MotorOn BASE
+    else
+        LOG->>M_BASE: MotorOff BASE
+    end
+
+    alt X activo
+        LOG->>M_X: MotorOn X
+    else
+        LOG->>M_X: MotorOff X
+    end
+
+    alt FC_Z_SUP desactivado
+        LOG->>M_Z: MotorOn Z
+    else
+        LOG->>M_Z: MotorOff Z
+    end
+```
+1. Entradas de botones (Base y X) → se leen y pasan por DebounceRead.
+
+2. FB ToggleBtn procesa:
+
+* Si fue un click corto → cambia el estado ON/OFF.
+
+> * Si fue un long-press → invierte la dirección y enciende.
+
+3. Programa principal (PLC_PRG) decide:
+
+> * Si Base está activo → MotorOn(M_BASE).
+
+> * Si no → MotorOff(M_BASE).
+
+> * Lo mismo con el eje X.
+
+4. Fin de carrera Z:
+
+> * Si no está activo → motor Z sube.
+
+> * Si ya está arriba → motor Z se apaga.
+### Bloques
+```mermaid
+graph LR
+    I1[I_FC_Z_SUP] --> PLC
+    I2[I_BTN_BASE] --> PLC
+    I3[I_BTN_X] --> PLC
+
+    subgraph PLC
+        DB[DebounceRead]
+        TB1[ToggleBtn BASE]
+        TB2[ToggleBtn X]
+        MU[MoveUntil Z]
+    end
+
+    PLC --> MB[M_BASE]
+    PLC --> MX[M_X]
+    PLC --> MZ[M_Z]
+    PLC --> VALV[O_VALVULA]
+```
+* Entradas físicas:
+
+> * I_FC_Z_SUP, I_BTN_BASE, I_BTN_X.
+
+* Bloques lógicos:
+
+> * DebounceRead → limpia las entradas.
+
+> * ToggleBtn (para Base y X) → maneja el toggle/long-press.
+
+> * MoveUntil → homing del eje Z.
+
+> * Programa (PLC_PRG): coordina todo.
+
+* Salidas físicas:
+
+> * Motores (M_BASE, M_X, M_Z).
+
+> * Válvula (O_VALVULA).
+
