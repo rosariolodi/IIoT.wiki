@@ -584,28 +584,44 @@ graph LR
 
 En el desarrollo de este proyecto se siguieron principios y normas reconocidas en la ingeniería de control, software y documentación:
 
-- **IEC 61131-3 (Control industrial)**
-  - Uso del lenguaje **Structured Text (ST)**, uno de los lenguajes estándar para PLC.
-  - Modularización en **programas (PROGRAM)**, **funciones (FUNCTION)** y **bloques de funciones (FB)**.
-  - Separación clara entre lógica de aplicación y acceso a hardware.
+- **IEC 61131-3 (Control industrial)** [1]  
+  - Uso del lenguaje **Structured Text (ST)**, uno de los lenguajes estándar para PLC.  
+  - Modularización en **programas (PROGRAM)**, **funciones (FUNCTION)** y **bloques de funciones (FB)**.  
+  - Separación clara entre lógica de aplicación y acceso a hardware.  
 
-- **ISO 13849 / IEC 62061 (Seguridad funcional en maquinaria)**
-  - Inclusión de finales de carrera como condición de seguridad.
-  - Implementación de timeouts para evitar bloqueos en homing.
-  - Apagado seguro: ante error o condición inválida, los motores se detienen (`MotorOff`).
+- **ISO 13849 / IEC 62061 (Seguridad funcional en maquinaria)** [2][3]  
+  - Inclusión de **finales de carrera** como condición de seguridad.  
+  - Implementación de **timeouts** para evitar bloqueos en homing.  
+  - Apagado seguro: ante error o condición inválida, los motores se detienen (`MotorOff`).  
 
-- **UML (Unified Modeling Language)**
-  - Diagramas de **flujo** para mostrar el ciclo de control.
-  - Diagramas de **secuencia** para ilustrar interacción entre botones, lógica y motores.
-  - Diagramas de **bloques** para representar la arquitectura del sistema.
+- **UML (Unified Modeling Language)** [4]  
+  - Diagramas de **flujo** para mostrar el ciclo de control.  
+  - Diagramas de **secuencia** para ilustrar interacción entre botones, lógica y motores.  
+  - Diagramas de **bloques** para representar la arquitectura del sistema.  
 
-- **IEEE/ISO – Buenas prácticas de software**
-  - **Modularidad**: funciones reutilizables (`MotorOn`, `DebounceRead`, `Vacio_On`).
-  - **Legibilidad**: código comentado y formateado.
-  - **Mantenibilidad**: uso de constantes (`M_BASE`, `SPEED_MOVE`) para facilitar cambios.
+- **IEEE/ISO – Buenas prácticas de software** [5][6]  
+  - **Modularidad**: funciones reutilizables (`MotorOn`, `DebounceRead`, `Vacio_On`).  
+  - **Legibilidad**: código comentado y formateado.  
+  - **Mantenibilidad**: uso de constantes (`M_BASE`, `SPEED_MOVE`) para facilitar cambios.  
 
-- **ISO/IEC/IEEE 29148 (Gestión de requisitos)**
-  - Identificación clara de **entradas (botones, fin de carrera)** y **salidas (motores, válvula)**.
-  - Definición de condiciones de operación seguras y estados iniciales (`Vacio_Off` al arrancar).
+- **ISO/IEC/IEEE 29148 (Gestión de requisitos)** [7]  
+  - Identificación clara de **entradas (botones, fin de carrera)** y **salidas (motores, válvula)**.  
+  - Definición de condiciones de operación seguras y estados iniciales (`Vacio_Off` al arrancar).  
 
-En resumen: el proyecto no solo cumple su función, sino que también se diseñó siguiendo normas internacionales que garantizan seguridad, claridad en la documentación y buenas prácticas de programación.
+---
+
+## Referencias
+
+[1] IEC 61131-3:2013, *Programmable controllers – Part 3: Programming languages*, International Electrotechnical Commission, 2013.  
+
+[2] ISO 13849-1:2015, *Safety of machinery – Safety-related parts of control systems – Part 1: General principles for design*, International Organization for Standardization, 2015.  
+
+[3] IEC 62061:2021, *Safety of machinery – Functional safety of safety-related control systems*, International Electrotechnical Commission, 2021.  
+
+[4] OMG UML 2.5.1 Specification, *Unified Modeling Language (UML)*, Object Management Group, 2017.  
+
+[5] IEEE 829-2008, *IEEE Standard for Software and System Test Documentation*, Institute of Electrical and Electronics Engineers, 2008.  
+
+[6] ISO/IEC/IEEE 29119-1:2013, *Software and systems engineering – Software testing – Part 1: Concepts and definitions*, ISO/IEC/IEEE, 2013.  
+
+[7] ISO/IEC/IEEE 29148:2018, *Systems and software engineering – Life cycle processes – Requirements engineering*, ISO/IEC/IEEE, 2018.  
