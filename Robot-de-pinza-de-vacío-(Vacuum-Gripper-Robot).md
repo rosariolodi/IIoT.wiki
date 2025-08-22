@@ -173,6 +173,26 @@ Vista final del robot con todos los ejes y conexiones montadas.
 - **Controlador Fischertechnik:** gestiona señales a motores y válvula, siguiendo el programa definido.  
 - **Sensores de límite:** Cuando el eje Z llega arriba, presiona el botón, luego el controlador recibe la señal y sabe que llegó al máximo recorrido y se ejecuta la acción de volver a bajar.
 
+## Conclusiones
+
+El desarrollo del robot de vacío permitió reproducir un proceso industrial de manipulación de piezas en un entorno académico, aplicando principios de automatización, neumática y control. A pesar de los desafíos encontrados —como la ausencia de fichas específicas, las dificultades para conectar sensores y actuadores, el uso de un controlador antiguo (ROBO TX) con software y cable limitados, y la restricción de tiempo y recursos en el laboratorio— el equipo logró diseñar, construir y programar un sistema funcional. Estos retos fortalecieron la capacidad de adaptación, la resolución de problemas y el trabajo colaborativo, lo que demuestra la pertinencia del proyecto como experiencia formativa.
+
+Como proyección futura, el proyecto abre la posibilidad de integrar un controlador más moderno que facilite la programación, añadir sensores adicionales como visión artificial o RFID para aumentar la autonomía, y migrar hacia plataformas de software actuales como CODESYS o ROS educativo, ampliando así las funcionalidades y escalabilidad del sistema. Además, se propone documentar de forma más detallada el montaje y la programación para que este trabajo pueda ser replicado y mejorado en futuros proyectos académicos.
+
+## Retos presentados
+
+Durante el desarrollo se enfrentaron diversos desafíos que enriquecieron el aprendizaje:
+
+- Falta de instrucciones y fichas específicas: el robot fue armado desde cero, requiriendo modificar y reacondicionar algunas estructuras por la ausencia de piezas originales.
+
+- Conexiones de sensores y actuadores: fue necesario identificar de manera práctica cómo conectar cada elemento al controlador, lo cual demandó pruebas y ajustes.
+
+- Limitaciones del controlador Fischertechnik ROBO TX: al ser una versión antigua, resultó complejo encontrar un programa compatible, además de no contar inicialmente con el software y el cable de conexión adecuados.
+
+- Disponibilidad de tiempo y recursos en el laboratorio: la imposibilidad de retirar los kits y la coincidencia con clases en el mismo salón dificultaron el acceso a fichas y el avance continuo del montaje.
+
+Estos retos, aunque fueron significativos, fortalecieron el desarrollo del proyecto y permitieron valorar la importancia de la planificación, creatividad y perseverancia en entornos de ingeniería.
+
 ## Video de operación
 Aquí se observa el ciclo de trabajo: recogida, traslado y depósito de la pieza.  
 
