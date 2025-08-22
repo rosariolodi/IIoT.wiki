@@ -626,4 +626,6 @@ En el desarrollo de este proyecto se siguieron principios y normas reconocidas e
 
 [6] ISO/IEC/IEEE 29119-1:2013, *Software and systems engineering – Software testing – Part 1: Concepts and definitions*, ISO/IEC/IEEE, 2013.  
 
-[7] ISO/IEC/IEEE 29148:2018, *Systems and software engineering – Life cycle processes – Requirements engineering*, ISO/IEC/IEEE, 2018.  
+[7] ISO/IEC/IEEE 29148:2018, *Systems and software engineering – Life cycle processes – Requirements engineering*, ISO/IEC/IEEE, 2018. 
+
+[8] G. Mantriota, "Theoretical model of the grasp with vacuum gripper," Mechanism and Machine Theory, vol. 42, no. 1, pp. 2–17, Jan. 2007. 
