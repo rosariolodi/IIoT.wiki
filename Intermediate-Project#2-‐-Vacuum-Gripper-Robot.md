@@ -185,7 +185,7 @@ Este bloque corresponde a las etapas "SEQ3", "SEQ4" y "SEQ5" del ciclo. En SEQ3 
 
 En este bloque se completan las últimas etapas del ciclo. En SEQ6 se activa el temporizador "T_X_ROT", que controla el giro cronometrado del eje X antes de avanzar a "SEQ7". Luego, en "SEQ7", el eje Y desciende por un tiempo definido mediante "T_Y_DOWN2", permitiendo la colocación de la pieza. Posteriormente, "SEQ8" apaga el "VacuumMotor", liberando la pieza, y finalmente en "SEQ9" el eje Z se retrae hasta el final de carrera "FC_Z_IN". Al cumplirse esta condición, la secuencia resetea "CycleStart", dejando el sistema listo para un nuevo ciclo de operación.
 
-<img width="1121" height="1299" alt="image" src="https://github.com/user-attachments/assets/e61e86f6-f31f-4a35-843d-be312dcbd9ca" />
+<img width="600" height="700" alt="image" src="https://github.com/user-attachments/assets/e61e86f6-f31f-4a35-843d-be312dcbd9ca" />
 
 # Demostración de HMI en CODESYS 
 
@@ -280,6 +280,8 @@ Durante el desarrollo se enfrentaron diversos desafíos que enriquecieron el apr
 Estos retos, aunque fueron significativos, fortalecieron el desarrollo del proyecto y permitieron valorar la importancia de la planificación, creatividad y perseverancia en entornos de ingeniería.
 
 # Video demostrativo - Funcionamiento del sistema
+
+Haz click aquí para visualizar el video](https://unisabanaedu-my.sharepoint.com/:v:/g/personal/anachpe_unisabana_edu_co/EeDWI3k82zNLoYW82Uhj95EBQBXbMxaPw3AihtPLJNu2vg?e=WgOoHW&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)
 
 # Estandares de ingeniería Aplicados 
 
