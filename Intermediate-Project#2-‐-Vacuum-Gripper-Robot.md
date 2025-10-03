@@ -44,9 +44,17 @@ Los antecedentes revisados demuestran que la automatización con grippers de vac
 
 La siguiente tabla presenta los requerimientos funcionales (RF) y no funcionales (RNF) del proyecto, considerando aspectos técnicos, económicos, regulatorios, espaciales, de escalabilidad y temporales:
 
-
-
-## Diseño arquitectura Vacuum Gripper (9v) fischertechnik
+| Código | Tipo         | Nombre                   | Descripción                                                                 | Prioridad | Justificación                                                                 | Viabilidad técnica                             | Restricciones                        | Recursos requeridos                          | Impacto                                                                 |
+|--------|--------------|--------------------------|-----------------------------------------------------------------------------|-----------|--------------------------------------------------------------------------------|-----------------------------------------------|-------------------------------------|---------------------------------------------|------------------------------------------------------------------------|
+| RF-01  | Funcional    | Movimiento en 3 ejes     | El sistema debe controlar base rotativa, eje horizontal y eje vertical.     | Alta      | Es la base del proceso pick-and-place.                                         | Alta: motores Fischertechnik disponibles.      | Alimentación 9V DC.                 | Motores, guías, engranajes.                  | Sin este requisito no hay manipulación precisa. |
+| RF-02  | Funcional    | Sujeción por vacío       | El sistema debe activar/desactivar vacío en la copa de succión.             | Alta      | Permite recoger y liberar piezas con precisión.                                | Alta: válvula 3/2 y bomba neumática disponibles.| Depende del sellado hermético.       | Válvula, bomba, copa de succión.             | Crítico: sin vacío no hay manipulación.       |
+| RF-03  | Funcional    | Controlador programable  | El sistema debe operar con controlador TXT o Codesys.                       | Alta      | Asegura control centralizado y educativo.                                      | Alta: compatibilidad confirmada.               | Limitación de puertos I/O.           | PLC educativo / PC con Codesys.              | Garantiza usabilidad en entornos académicos.  |
+| RNF-01 | No funcional | Seguridad de operación   | El sistema debe incluir finales de carrera y apagado por error.             | Alta      | Evita accidentes y daños mecánicos.                                            | Alta: sensores incluidos en kit.               | Espacio reducido para sensores.      | Sensores de límite, cableado.                | Impacto directo en seguridad del usuario.     |
+| RNF-02 | No funcional | Costo reducido           | El sistema debe mantenerse dentro del presupuesto académico (<USD 500).     | Alta      | Viabilidad económica para instituciones educativas.                            | Alta: uso de módulos estándar Fischertechnik.   | Precio de kits en el mercado.        | Kit base + neumática.                        | Determina posibilidad de adopción en aulas.   |
+| RNF-03 | No funcional | Escalabilidad            | El sistema debe permitir integrar sensores adicionales (visión, RFID).      | Media     | Extiende funcionalidad en proyectos de investigación.                          | Media: limitado por puertos disponibles.       | Restricción de espacio físico.       | Sensores extra, módulos I/O.                 | Fomenta investigación y personalización.      |
+| RNF-04 | No funcional | Tiempo de ciclo          | El ciclo de recogida-transporte-depósito debe ser menor a 10 s.             | Media     | Simula realismo industrial frente a procesos productivos.                      | Media: depende de velocidad de motores 9V.     | Limitación de potencia en motores.   | Motores Fischertechnik.                      | Mejora la experiencia didáctica.              |
+| RNF-05 | No funcional | Compatibilidad educativa | El diseño debe ser fácil de usar en entornos académicos.                    | Alta      | Facilita aprendizaje en control industrial y neumática.                        | Alta: estructura modular del kit.              | Limitaciones de software.            | Controlador TXT, Codesys, PC.                | Impacto positivo en adopción universitaria.   |
+| RNF-06 | No funcional | Regulaciones de seguridad| Debe cumplir con principios básicos de ISO 13849 (seguridad en maquinaria). | Alta      | Garantiza prácticas seguras en ambientes educativos.                           | Alta: posible integrar paros de emergencia.    | Recursos limitados en kits estándar. | Botón de paro, protecciones mecánicas.       | Asegura cumplimiento de normas básicas.       
 
 ## Descripción general
 El robot de vacío de Fischertechnik es un manipulador educativo que integra **tres ejes de movimiento** (rotativo, lineal horizontal y lineal vertical) junto con un **gripper neumático de vacío**.  
@@ -83,16 +91,16 @@ Su objetivo es **recoger, transportar y depositar** piezas utilizando componente
 5. **Retorno:** vuelve a la posición inicial o espera la siguiente orden.  [9][10]
 
 
-# Diagramas de secuencia
+# Diagrama de secuencia
 
-## 🔹 Ciclo de recogida
+El diagrama SFC coordina el ciclo pick-and-place del robot de vacío a 9 V. Parte en S001 apagando todas las salidas; luego referencia Y y Z (S002–S003), posiciona X en el punto de toma (S004), baja Y por tiempo (S005) y extiende Z hasta su fin de carrera (S006). Activa el vacío y espera estabilización (S007), retrae Z (S008) y eleva Y hasta tope (S009). Después traslada en X al punto de depósito por tiempo (S010), vuelve a bajar Y (S011), apaga el vacío (S012) y finalmente sube Y a tope (S013). Cada paso usa SET/RESET de Output0_x para asegurar que solo un sentido de cada eje esté activo, y las transiciones Input0_x combinan fines de carrera y temporizadores para garantizar seguridad y repetibilidad del proceso.
 
-## 🔹 Ciclo de depósito
+<img width="381" height="783" alt="diagrama secuencial" src="https://github.com/user-attachments/assets/6c381f47-0384-48e1-821e-febffe454479" />
+
 
 # Variables y direccionamiento 
 
 El control del robot de vacío se basa en un conjunto de **variables globales** que permiten controlar las entradas de sensores y pulsadores, las salidas hacia motores y actuadores, así como secuencias que coordinan el ciclo completo. Son las siguientes: 
-
 
 
 ## Entradas digitales
@@ -161,11 +169,28 @@ El control del robot de vacío se basa en un conjunto de **variables globales** 
 
 # Diagrama Ladder (CODESYS)
 
+El siguiente diagrama en Ladder representa la lógica de paro del sistema.  
+Cuando se acciona el botón **StopButton**, se ejecuta un reset sobre todas las banderas de secuencia ("SEQ1" a "SEQ9"), así como sobre las salidas asociadas a los motores ("X_Right", "X_Left", "Y_Up", "Y_Down", "Z_Out", "Z_In", "VacuumMotor"). De esta forma, cualquier movimiento en curso se detiene inmediatamente y el ciclo queda interrumpido.  
+Además, se resetea la bandera `CycleStart` y se activa la variable `ERROR`, indicando que el sistema ha sido detenido manualmente y que requiere ser reiniciado para continuar con la operación. 
+
+<img width="600" height="700" alt="image" src="https://github.com/user-attachments/assets/41832d78-3fa6-4c5b-822a-598c995d6e5e" />
+
+Este segmento de ladder controla el inicio del ciclo y las dos primeras etapas de la secuencia. Al presionar Start, se activa la bandera CycleStart y comienza "SEQ1", que mueve el eje X hacia la derecha hasta que el temporizador "T_FC_X_DELAY" simula la llegada al final de carrera. Una vez cumplida esta condición, se desactiva "SEQ1" y se activa "SEQ2", encargada de la expansión del eje Z mediante el temporizador "T_Z_EXP", manteniendo el motor activo por el tiempo definido antes de pasar a la siguiente etapa.
+
+<img width="600" height="700" alt="image" src="https://github.com/user-attachments/assets/e96b0431-a9fc-4475-a768-9ec84d8d34c1" />
+
+Este bloque corresponde a las etapas "SEQ3", "SEQ4" y "SEQ5" del ciclo. En SEQ3 se activa el temporizador "T_Y_DOWN1", que hace descender el eje Y durante un tiempo definido; al cumplirse, se avanza a "SEQ4", donde se enciende el "VacuumMotor" para generar succión y sujetar la pieza. Luego la secuencia pasa a "SEQ5", donde mediante el temporizador "T_FC_Y_DELAY" se simula la llegada al final de carrera superior, activando el motor en sentido contrario (Y_Up) para elevar la pieza y dar paso a la siguiente etapa (SEQ6).
+
+<img width="600" height="700" alt="image" src="https://github.com/user-attachments/assets/30be48df-f610-4e67-86ea-4e63bf15d7ce" />
+
+En este bloque se completan las últimas etapas del ciclo. En SEQ6 se activa el temporizador "T_X_ROT", que controla el giro cronometrado del eje X antes de avanzar a "SEQ7". Luego, en "SEQ7", el eje Y desciende por un tiempo definido mediante "T_Y_DOWN2", permitiendo la colocación de la pieza. Posteriormente, "SEQ8" apaga el "VacuumMotor", liberando la pieza, y finalmente en "SEQ9" el eje Z se retrae hasta el final de carrera "FC_Z_IN". Al cumplirse esta condición, la secuencia resetea "CycleStart", dejando el sistema listo para un nuevo ciclo de operación.
+
+<img width="1121" height="1299" alt="image" src="https://github.com/user-attachments/assets/e61e86f6-f31f-4a35-843d-be312dcbd9ca" />
 
 # Demostración de HMI en CODESYS 
 
-La interfaz HMI fue diseñada para representar de manera visual el **robot de vacío Fischertechnik** en vista superior.  
-En la pantalla se ilustran los **tres ejes de movimiento** (rotación X, traslación Y y vertical Z) junto con los sensores y actuadores principales, de forma que el usuario pueda seguir en tiempo real el ciclo de recoger un objeto y vovlerlo a dejar en otro lugar. 
+La interfaz HMI fue diseñada para representar de manera visual el Vacuum Gripper Robot en vista frontal.  
+En la pantalla se ilustran los tres ejes de movimiento junto con los sensores y actuadores principales, de forma que el usuario pueda seguir en tiempo real el ciclo de recoger un objeto y vovlerlo a dejar en otro lugar. 
 
 <img width="700" height="560" alt="image" src="https://github.com/user-attachments/assets/7ac93f5d-b0ae-486b-adf7-1c90903f2711" />
 
@@ -178,14 +203,10 @@ Cada elemento gráfico corresponde a un componente del prototipo:
 6. **Botón de inicio**: cuando se activa empieza la secuencia de movimientos del robot.
 7. **Botón de paro**: Se pausa la secuencia de movimientos del robot.
  
-
-
 La HMI permite:  
 1. **Monitorear en tiempo real** el estado de cada sensor y motor.  
 2. **Visualizar la secuencia automática** de movimiento de los ejes.  
 3. **Identificar fallas o interrupciones**, ya que el sistema muestra cuando un final de carrera no responde o cuando un motor no completa su recorrido.  
-
-De esta manera, el operador puede comprender la relación entre la lógica del PLC y el movimiento físico del prototipo, facilitando la validación y el aprendizaje en entornos educativos.
 
 ### Eje vertical activado 
 
@@ -195,16 +216,39 @@ De esta manera, el operador puede comprender la relación entre la lógica del P
 
 ### Succión con la copa y controlado activada
 
-# Diagrama OpenPLC
+# Diagrama eléctrico del circuito 
 
-# Diagrama eléctrico  
+El diagrama eléctrico mostrado corresponde a la validación física del robot de vacío con una alimentación de **9 V DC**.  
+En él se observa la conexión de los **pulsadores Start y Stop**, que permiten el control manual del ciclo, así como la distribución de la energía hacia los diferentes **motores de giro, eje Y, eje X y eje Z, la bomba de vacío**. Cada motor está protegido y gobernado mediante interruptores que simulan la lógica secuencial del PLC, permitiendo comprobar el funcionamiento de los actuadores sin necesidad del controlador programable.  
+De esta manera, el circuito asegura que los movimientos puedan ejecutarse en orden, validando la secuencia de trabajo y la respuesta de los componentes antes de implementar el programa definitivo en CODESYS.
 
+<img width="500" height="600" alt="image" src="https://github.com/user-attachments/assets/fc7d194f-d3b9-4e59-a939-e0b5c32fe6c1" />
+ 
 # Pruebas del funcionamiento
 
+#### Prueba de funcionamiento fines de carrera
 
+https://github.com/user-attachments/assets/78f2728f-54da-4e7d-b6ca-815f7ce55162
 
-# Funcionamiento del sistema
+#### Prueba de funcionamiento eje horizontal
 
+https://github.com/user-attachments/assets/de0e50aa-2315-46dd-bb1a-0183578c3dff
+
+#### Prueba de funcionamiento eje Vertical
+
+https://github.com/user-attachments/assets/cc9dc9b0-3699-46c7-9e80-3ecf01fddbae
+
+#### Prueba de funcionamiento Rotación Robot
+
+https://github.com/user-attachments/assets/b34deb65-6425-4d56-b4ee-008d93870471
+
+#### Prueba de Succión con el controlador
+
+https://github.com/user-attachments/assets/c2313c27-b92d-412e-ae6b-152734e5bce8
+
+#### Prueba de funcionamiento del circuito 
+
+https://github.com/user-attachments/assets/a066d0f1-7eb5-4876-af0c-8c2c26dacedc
 
 # Funcionamiento de cada pieza
 
@@ -221,19 +265,71 @@ De esta manera, el operador puede comprender la relación entre la lógica del P
 
 Durante el desarrollo se enfrentaron diversos desafíos que enriquecieron el aprendizaje:
 
-- Conexiones de interruptores: se conectar los interruptores de manera que estaban haciendo corto circuito, generando diversos problemas, y no permitiendo un buen movimiento del robot.
+- Conexiones de interruptores: se conectaron los interruptores de manera que estaban haciendo corto circuito, generando diversos problemas, y no permitiendo un buen movimiento del robot.
 
 - Conexiones de sensores y actuadores: fue necesario identificar la forma de los movimientos secuenciales para el sistema ya que por motivos técnicos no era posible hacer que todo funcionara al mismo tiempo, entonces se necesitó encontrar la forma de que los movimientos fueran secuenciales para demostrar sus diferente comportamientos.
 
-- Limitaciones del controlador Fischertechnik ROBO TX: al ser una versión antigua, resultó complejo encontrar un programa compatible, además de no contar inicialmente con el software y el cable de conexión adecuados.
+- Representación fiel del prototipo físico: Lograr que el diseño en pantalla reflejara de manera clara la posición de los sensores, motores y el sistema de vacío, evitando confusiones con el montaje real.
+
+- Limitaciones de CODESYS en diseño visual: La herramienta ofrece objetos básicos, lo que obligó a simplificar la estética y buscar formas claras pero didácticas.
+
+- Sincronización de la secuencia: Coordinar que cada eje y la bomba de vacío se activaran en el orden correcto sin interferencias fue un reto importante en la lógica de implementación.
 
 - Disponibilidad de tiempo y recursos en el laboratorio: la imposibilidad de retirar los kits y la coincidencia con clases en el mismo salón dificultaron el acceso a fichas y el avance continuo del montaje.
 
 Estos retos, aunque fueron significativos, fortalecieron el desarrollo del proyecto y permitieron valorar la importancia de la planificación, creatividad y perseverancia en entornos de ingeniería.
 
-# Video demostrativo 
+# Video demostrativo - Funcionamiento del sistema
 
 # Estandares de ingeniería Aplicados 
 
+En el desarrollo de este proyecto se siguieron principios y normas reconocidas en la ingeniería de control, software y documentación:
+
+IEC 61131-3 (Control industrial) [1]
+
+Uso del lenguaje Structured Text (ST), uno de los lenguajes estándar para PLC.
+Modularización en programas (PROGRAM), funciones (FUNCTION) y bloques de funciones (FB).
+Separación clara entre lógica de aplicación y acceso a hardware.
+ISO 13849 / IEC 62061 (Seguridad funcional en maquinaria) [2][3]
+
+Inclusión de finales de carrera como condición de seguridad.
+Implementación de timeouts para evitar bloqueos en homing.
+Se inclye una caja de control por switches que es resistente al agua cumpliendo con el estándar.
+Apagado seguro: ante error o condición inválida, los motores se detienen (MotorOff).
+UML (Unified Modeling Language) [4]
+
+Diagramas de flujo para mostrar el ciclo de control.
+Diagramas de secuencia para ilustrar interacción entre botones, lógica y motores.
+Diagramas de bloques para representar la arquitectura del sistema.
+IEEE/ISO – Buenas prácticas de software [5][6]
+
+Modularidad: funciones reutilizables (MotorOn, DebounceRead, Vacio_On).
+Legibilidad: código comentado y formateado.
+Mantenibilidad: uso de constantes (M_BASE, SPEED_MOVE) para facilitar cambios.
+ISO/IEC/IEEE 29148 (Gestión de requisitos) [7]
+
+Identificación clara de entradas (botones, fin de carrera) y salidas (motores, válvula).
+Definición de condiciones de operación seguras y estados iniciales (Vacio_Off al arrancar).
+
 # Referencias
  
+[1] IEC 61131-3:2013, Programmable controllers – Part 3: Programming languages, International Electrotechnical Commission, 2013.
+
+[2] ISO 13849-1:2015, Safety of machinery – Safety-related parts of control systems – Part 1: General principles for design, International Organization for Standardization, 2015.
+
+[3] IEC 62061:2021, Safety of machinery – Functional safety of safety-related control systems, International Electrotechnical Commission, 2021.
+
+[4] OMG UML 2.5.1 Specification, Unified Modeling Language (UML), Object Management Group, 2017.
+
+[5] IEEE 829-2008, IEEE Standard for Software and System Test Documentation, Institute of Electrical and Electronics Engineers, 2008.
+
+[6] ISO/IEC/IEEE 29119-1:2013, Software and systems engineering – Software testing – Part 1: Concepts and definitions, ISO/IEC/IEEE, 2013.
+
+[7] ISO/IEC/IEEE 29148:2018, Systems and software engineering – Life cycle processes – Requirements engineering, ISO/IEC/IEEE, 2018.
+
+[8] G. Mantriota, "Theoretical model of the grasp with vacuum gripper," Mechanism and Machine Theory, vol. 42, no. 1, pp. 2–17, Jan. 2007.
+
+[9] A. Singh, Guidelines for the design of robotic gripping systems, Technical Report, 2010.
+
+[10] F. Gabriel, M. Fahning, J. Meiners, F. Dietrich, and K. Dröder, "Modeling of vacuum grippers for the design of energy efficient vacuum-based handling processes," Production Engineering, vol. 14, no. 5, pp. 545–554, 2020.
+
