@@ -210,11 +210,21 @@ La HMI permite:
 
 ### Eje vertical activado 
 
+![WhatsApp Image 2025-10-03 at 09 56 44_9b8f6f21](https://github.com/user-attachments/assets/8eddd3c7-e40e-47e1-8246-18783ac04a21)
+
 ### Eje horizontal activado
 
-### Rotación en eje Z activado 
+![WhatsApp Image 2025-10-03 at 09 56 30_63932233](https://github.com/user-attachments/assets/5f687eef-5f15-470a-ba64-3d6ae0c238d3)
 
-### Succión con la copa y controlado activada
+
+### Rotación en eje X activado 
+
+![WhatsApp Image 2025-10-03 at 09 56 14_6838a501](https://github.com/user-attachments/assets/1c37fce9-b652-4bad-a426-6a0322545244)
+
+
+### Succión con la copa y controlador activado
+
+![WhatsApp Image 2025-10-03 at 10 00 34_b83e9787](https://github.com/user-attachments/assets/014c5384-2556-4456-b131-4b0709447362)
 
 # Diagrama eléctrico del circuito 
 
@@ -281,7 +291,7 @@ Estos retos, aunque fueron significativos, fortalecieron el desarrollo del proye
 
 # Video demostrativo - Funcionamiento del sistema
 
-Haz click aquí para visualizar el video](https://unisabanaedu-my.sharepoint.com/:v:/g/personal/anachpe_unisabana_edu_co/EeDWI3k82zNLoYW82Uhj95EBQBXbMxaPw3AihtPLJNu2vg?e=WgOoHW&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)
+[Haz Click aquí para ver el video demostrativo](https://unisabanaedu-my.sharepoint.com/:v:/g/personal/anachpe_unisabana_edu_co/EeDWI3k82zNLoYW82Uhj95EBQBXbMxaPw3AihtPLJNu2vg?e=WgOoHW&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)
 
 # Estandares de ingeniería Aplicados 
 
