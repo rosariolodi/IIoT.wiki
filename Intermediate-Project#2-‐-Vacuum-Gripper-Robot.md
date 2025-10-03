@@ -44,17 +44,6 @@ Los antecedentes revisados demuestran que la automatización con grippers de vac
 
 La siguiente tabla presenta los requerimientos funcionales (RF) y no funcionales (RNF) del proyecto, considerando aspectos técnicos, económicos, regulatorios, espaciales, de escalabilidad y temporales:
 
-| Código | Tipo         | Nombre                   | Descripción                                                                 | Prioridad | Justificación                                                                 | Viabilidad técnica                             | Restricciones                        | Recursos requeridos                          | Impacto                                                                 |
-|--------|--------------|--------------------------|-----------------------------------------------------------------------------|-----------|--------------------------------------------------------------------------------|-----------------------------------------------|-------------------------------------|---------------------------------------------|------------------------------------------------------------------------|
-| RF-01  | Funcional    | Movimiento en 3 ejes     | El sistema debe controlar base rotativa, eje horizontal y eje vertical.     | Alta      | Es la base del proceso pick-and-place.                                         | Alta: motores Fischertechnik disponibles.      | Alimentación 9V DC.                 | Motores, guías, engranajes.                  | Sin este requisito no hay manipulación precisa. |
-| RF-02  | Funcional    | Sujeción por vacío       | El sistema debe activar/desactivar vacío en la copa de succión.             | Alta      | Permite recoger y liberar piezas con precisión.                                | Alta: válvula 3/2 y bomba neumática disponibles.| Depende del sellado hermético.       | Válvula, bomba, copa de succión.             | Crítico: sin vacío no hay manipulación.       |
-| RF-03  | Funcional    | Controlador programable  | El sistema debe operar con controlador TXT o Codesys.                       | Alta      | Asegura control centralizado y educativo.                                      | Alta: compatibilidad confirmada.               | Limitación de puertos I/O.           | PLC educativo / PC con Codesys.              | Garantiza usabilidad en entornos académicos.  |
-| RNF-01 | No funcional | Seguridad de operación   | El sistema debe incluir finales de carrera y apagado por error.             | Alta      | Evita accidentes y daños mecánicos.                                            | Alta: sensores incluidos en kit.               | Espacio reducido para sensores.      | Sensores de límite, cableado.                | Impacto directo en seguridad del usuario.     |
-| RNF-02 | No funcional | Costo reducido           | El sistema debe mantenerse dentro del presupuesto académico (<USD 500).     | Alta      | Viabilidad económica para instituciones educativas.                            | Alta: uso de módulos estándar Fischertechnik.   | Precio de kits en el mercado.        | Kit base + neumática.                        | Determina posibilidad de adopción en aulas.   |
-| RNF-03 | No funcional | Escalabilidad            | El sistema debe permitir integrar sensores adicionales (visión, RFID).      | Media     | Extiende funcionalidad en proyectos de investigación.                          | Media: limitado por puertos disponibles.       | Restricción de espacio físico.       | Sensores extra, módulos I/O.                 | Fomenta investigación y personalización.      |
-| RNF-04 | No funcional | Tiempo de ciclo          | El ciclo de recogida-transporte-depósito debe ser menor a 10 s.             | Media     | Simula realismo industrial frente a procesos productivos.                      | Media: depende de velocidad de motores 9V.     | Limitación de potencia en motores.   | Motores Fischertechnik.                      | Mejora la experiencia didáctica.              |
-| RNF-05 | No funcional | Compatibilidad educativa | El diseño debe ser fácil de usar en entornos académicos.                    | Alta      | Facilita aprendizaje en control industrial y neumática.                        | Alta: estructura modular del kit.              | Limitaciones de software.            | Controlador TXT, Codesys, PC.                | Impacto positivo en adopción universitaria.   |
-| RNF-06 | No funcional | Regulaciones de seguridad| Debe cumplir con principios básicos de ISO 13849 (seguridad en maquinaria). | Alta      | Garantiza prácticas seguras en ambientes educativos.                           | Alta: posible integrar paros de emergencia.    | Recursos limitados en kits estándar. | Botón de paro, protecciones mecánicas.       | Asegura cumplimiento de normas básicas.       |
 
 
 ## Diseño arquitectura Vacuum Gripper (9v) fischertechnik
@@ -94,76 +83,130 @@ Su objetivo es **recoger, transportar y depositar** piezas utilizando componente
 5. **Retorno:** vuelve a la posición inicial o espera la siguiente orden.  [9][10]
 
 
-## Diagramas de secuencia
+# Diagramas de secuencia
 
-### 🔹 Ciclo de recogida
-```mermaid
-sequenceDiagram
-    participant U as Usuario
-    participant C as Controlador
-    participant M as Motores
-    participant V as Valvula
+## 🔹 Ciclo de recogida
 
-    U->>C: Inicia programa
-    C->>M: Mover a posición de recogida
-    C->>M: Bajar eje vertical
-    C->>V: Activar succión
-    C->>M: Subir eje vertical
-```
-### 🔹 Ciclo de depósito
-```mermaid
-sequenceDiagram
-    participant C as Controlador
-    participant M as Motores
-    participant V as Valvula
-    participant U as Usuario
+## 🔹 Ciclo de depósito
 
-    C->>M: Mover a posicion de deposito
-    C->>M: Bajar eje vertical
-    C->>V: Desactivar succion
-    C->>M: Subir eje vertical
-    C->>U: Reportar pieza depositada
-```
+# Variables y direccionamiento 
 
-## Paso a paso de construcción
-
-### 🔹 Paso 1 — Base
-Se instaló la **placa perforada** como soporte principal.  
-Aquí se fijaron los perfiles y las primeras guías.  
-![Base](https://github.com/user-attachments/assets/b2f612b2-b9c2-4b06-b3d7-7937de2107b2)
+El control del robot de vacío se basa en un conjunto de **variables globales** que permiten controlar las entradas de sensores y pulsadores, las salidas hacia motores y actuadores, así como secuencias que coordinan el ciclo completo. Son las siguientes: 
 
 
-### 🔹 Paso 2 — Eje vertical
-Se montaron los **perfiles de aluminio con cremallera roja** y guías deslizantes.  
-Este eje permite subir y bajar el gripper.
-![Eje vertical](https://github.com/user-attachments/assets/37479473-bb47-49bd-b602-892a7ba1a099)
 
-### 🔹 Paso 3 — Ensamblaje parcial
-En este punto ya estaban ensamblados el eje vertical y parte de la transmisión con engranajes.
-![Montaje intermedio](https://github.com/user-attachments/assets/7bf3c29a-0a44-4afb-be1a-6d501be932fd)
+## Entradas digitales
+| Nombre       |  Location | Tipo  | Descripción                             |
+|--------------|-----------|-------|-----------------------------------------|
+| FC_X_RIGHT   | %IX0.0    | BOOL  | Fin de carrera eje X (derecha)          |
+| FC_Y_TOP     | %IX0.2    | BOOL  | Fin de carrera eje Y (arriba)           |
+| FC_Z_IN      | %IX0.3    | BOOL  | Fin de carrera eje Z (retraído)         |
+| FC_Z_OUT     | %IX0.4    | BOOL  | Fin de carrera eje Z (extendido)        |
+| StartButton  | %IX0.5    | BOOL  | Botón de arranque del ciclo             |
+| StopButton   | %IX0.6    | BOOL  | Botón de paro normal                    |
+| EStop        | %IX0.7    | BOOL  | Paro de emergencia                      |
 
-### 🔹 Paso 4 — Transmisión y engranajes
-Se añadieron engranajes de gran diámetro para acoplar el motor de rotación con la plataforma.  
-Esto permite que todo el brazo gire.
-![Engranajes](https://github.com/user-attachments/assets/0bd73346-0db6-4a6a-9276-000c7c790138)
 
-### 🔹 Paso 5 — Neumática
-Se instalaron los **cilindros neumáticos** y la **válvula 3/2**.  
-El cableado azul corresponde a las mangueras de vacío que alimentan la copa de succión.  
-![Neumática](https://github.com/user-attachments/assets/54fe2291-be83-41fb-9271-e047b2659a87)
 
-### 🔹 Paso 6 — Copa de succión
-Se fijó la **copa de succión blanca** en el extremo del eje horizontal.  
-Esta es la encargada de agarrar piezas al generar presión negativa. 
-![Copa de succión](https://github.com/user-attachments/assets/280f08cf-eb3e-4794-9cef-26b86ec78b69)
+## Salidas digitales
+| Nombre      | Dirección | Tipo  | Descripción                                  |
+|-------------|-----------|-------|----------------------------------------------|
+| X_Right     | %QX0.0    | BOOL  | Motor X, sentido derecha                     |
+| X_Left      | %QX0.1    | BOOL  | Motor X, sentido izquierda                   |
+| Y_Up        | %QX0.2    | BOOL  | Motor Y sube                                 |
+| Y_Down      | %QX0.3    | BOOL  | Motor Y baja (controlado por temporizador)   |
+| Z_Out       | %QX0.4    | BOOL  | Motor Z expande                              |
+| Z_In        | %QX0.5    | BOOL  | Motor Z retrae                               |
+| VacuumMotor | %QX0.6    | BOOL  | Motor azul de vacío (succión)                |
 
-### 🔹 Paso 7 — Robot final armado
-Vista final del robot con todos los ejes y conexiones montadas. 
-![Vista final 1](https://github.com/user-attachments/assets/0fc35e27-314e-4439-911d-46ce87e6eac7) 
-![Vista final 2](https://github.com/user-attachments/assets/bc86f71b-76f0-4465-b6d0-e345db813210)
-![Vista final 3](https://github.com/user-attachments/assets/ed1110f4-ad7c-46b5-a32a-71b4f91b6d1e)
 
-## Funcionamiento de cada pieza
+
+## Banderas internas de secuencia
+| Nombre | Tipo  | Descripción                                            |
+|--------|-------|--------------------------------------------------------|
+| SEQ1   | BOOL  | Mover eje X hacia derecha hasta fin de carrera         |
+| SEQ2   | BOOL  | Expandir eje Z con temporizador                        |
+| SEQ3   | BOOL  | Bajar eje Y con temporizador                           |
+| SEQ4   | BOOL  | Encender vacío                                         |
+| SEQ5   | BOOL  | Subir eje Y hasta fin de carrera superior              |
+| SEQ6   | BOOL  | Giro cronometrado de eje X                             |
+| SEQ7   | BOOL  | Bajar eje Y con temporizador                           |
+| SEQ8   | BOOL  | Apagar vacío                                           |
+| SEQ9   | BOOL  | Retraer eje Z hasta fin de carrera retraído            |
+| FC_X_Right_DELAYED | BOOL | Fin de carrera X con retardo simulado       |
+| FC_Y_UP_DELAYED    | BOOL | Fin de carrera Y con retardo simulado       |
+
+
+
+## Temporizadores
+| Nombre       | Tipo | Descripción                               |
+|--------------|------|-------------------------------------------|
+| T_Z_EXP      | TON  | Tiempo de expansión del eje Z             |
+| T_Y_DOWN1    | TON  | Tiempo de bajada inicial del eje Y        |
+| T_X_ROT      | TON  | Tiempo de giro del eje X                  |
+| T_Y_DOWN2    | TON  | Tiempo de segunda bajada del eje Y        |
+| T_FC_X_DELAY | TON  | Retardo de 3s para fin de carrera X       |
+| T_FC_Y_DELAY | TON  | Retardo de 3s para fin de carrera Y       |
+| T_FC_Z_DELAY | TON  | Retardo de 3s para fin de carrera Z       |
+
+
+## Flags y estados internos
+| Nombre     | Tipo | Descripción                              |
+|------------|------|------------------------------------------|
+| ERROR      | BOOL | Indica error interno (no hay alarma física) |
+| CycleStart | BOOL | Flag de ciclo en marcha                  |
+| ELAPSED_X  | TIME | Tiempo transcurrido eje X                |
+| ELAPSED_Y  | TIME | Tiempo transcurrido eje Y                |
+| ELAPSED_Z  | TIME | Tiempo transcurrido eje Z                |
+
+# Diagrama Ladder (CODESYS)
+
+
+# Demostración de HMI en CODESYS 
+
+La interfaz HMI fue diseñada para representar de manera visual el **robot de vacío Fischertechnik** en vista superior.  
+En la pantalla se ilustran los **tres ejes de movimiento** (rotación X, traslación Y y vertical Z) junto con los sensores y actuadores principales, de forma que el usuario pueda seguir en tiempo real el ciclo de recoger un objeto y vovlerlo a dejar en otro lugar. 
+
+<img width="700" height="560" alt="image" src="https://github.com/user-attachments/assets/7ac93f5d-b0ae-486b-adf7-1c90903f2711" />
+
+Cada elemento gráfico corresponde a un componente del prototipo:  
+1. **Sensores de fin de carrera**: indican las posiciones extremas alcanzadas por los ejes X, Y y Z.  
+2. **Motores**: indican que parte del robot está en movimiento, y cual de los motores está activado.
+3. **Copa de succión**: representada como puntos marrones, que cambian de estado al activarse y simulan cuando agarra un objeto.  
+4. **Bloques grises y rojos**: representan la estructura mecánica y guías del robot, los grises son la estrucutra del robot y las rojas son los espirales o cremalleras necesarios para los movimientos de los ejes. 
+5. **Bomba de vacío**: representa al controlador, ubicado en la base, activa la succión cuando inicia la secuencia de recogida.  
+6. **Botón de inicio**: cuando se activa empieza la secuencia de movimientos del robot.
+7. **Botón de paro**: Se pausa la secuencia de movimientos del robot.
+ 
+
+
+La HMI permite:  
+1. **Monitorear en tiempo real** el estado de cada sensor y motor.  
+2. **Visualizar la secuencia automática** de movimiento de los ejes.  
+3. **Identificar fallas o interrupciones**, ya que el sistema muestra cuando un final de carrera no responde o cuando un motor no completa su recorrido.  
+
+De esta manera, el operador puede comprender la relación entre la lógica del PLC y el movimiento físico del prototipo, facilitando la validación y el aprendizaje en entornos educativos.
+
+### Eje vertical activado 
+
+### Eje horizontal activado
+
+### Rotación en eje Z activado 
+
+### Succión con la copa y controlado activada
+
+# Diagrama OpenPLC
+
+# Diagrama eléctrico  
+
+# Pruebas del funcionamiento
+
+
+
+# Funcionamiento del sistema
+
+
+# Funcionamiento de cada pieza
 
 - **Motores eléctricos (rojo):** generan movimiento en cada eje.  
 - **Cremalleras y engranajes rojos:** convierten la rotación de los motores en traslación.  
@@ -178,12 +221,19 @@ Vista final del robot con todos los ejes y conexiones montadas.
 
 Durante el desarrollo se enfrentaron diversos desafíos que enriquecieron el aprendizaje:
 
-- Falta de instrucciones y fichas específicas: el robot fue armado desde cero, requiriendo modificar y reacondicionar algunas estructuras por la ausencia de piezas originales.
+- Conexiones de interruptores: se conectar los interruptores de manera que estaban haciendo corto circuito, generando diversos problemas, y no permitiendo un buen movimiento del robot.
 
-- Conexiones de sensores y actuadores: fue necesario identificar de manera práctica cómo conectar cada elemento al controlador, lo cual demandó pruebas y ajustes.
+- Conexiones de sensores y actuadores: fue necesario identificar la forma de los movimientos secuenciales para el sistema ya que por motivos técnicos no era posible hacer que todo funcionara al mismo tiempo, entonces se necesitó encontrar la forma de que los movimientos fueran secuenciales para demostrar sus diferente comportamientos.
 
 - Limitaciones del controlador Fischertechnik ROBO TX: al ser una versión antigua, resultó complejo encontrar un programa compatible, además de no contar inicialmente con el software y el cable de conexión adecuados.
 
 - Disponibilidad de tiempo y recursos en el laboratorio: la imposibilidad de retirar los kits y la coincidencia con clases en el mismo salón dificultaron el acceso a fichas y el avance continuo del montaje.
 
 Estos retos, aunque fueron significativos, fortalecieron el desarrollo del proyecto y permitieron valorar la importancia de la planificación, creatividad y perseverancia en entornos de ingeniería.
+
+# Video demostrativo 
+
+# Estandares de ingeniería Aplicados 
+
+# Referencias
+ 
