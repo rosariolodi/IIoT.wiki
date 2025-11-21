@@ -125,52 +125,129 @@ La solución propuesta consistió en el diseño e integración de un sistema fí
 
 El control del robot de vacío se basa en un conjunto de **variables globales** que permiten controlar las entradas de sensores y pulsadores, las salidas hacia motores y actuadores, así como secuencias que coordinan el ciclo completo. Son las siguientes: 
 
-## Entradas digitales
+## Mapa de Pines ESP32 – Robot Vaccuum
 
-| Nombre       | Dirección | Tipo  | Descripción                                 |
-|--------------|-----------|-------|---------------------------------------------|
-| FC_X_RIGHT   | %QX0.7    | BOOL  | Fin de carrera eje X (derecha)              |
-| FC_X_LEFT    | %IX0.1    | BOOL  | Fin de carrera eje X (izquierda)            |
-| FC_Y_TOP     | %QX0.9    | BOOL  | Fin de carrera eje Y (arriba)               |
-| FC_Z_IN      | %QX0.8    | BOOL  | Fin de carrera eje Z (retraído)             |
-| FC_Z_OUT     | %IX0.4    | BOOL  | Fin de carrera eje Z (extendido)            |
-| StartButton  | %IX0.5    | BOOL  | Botón de arranque del ciclo                 |
-| StopButton   | %IX0.6    | BOOL  | Botón de paro del ciclo                     |
-| EStop        | %IX0.7    | BOOL  | Paro de emergencia                          |
+### Motores (L298N)
 
-## Salidas digitales
+| Motor     | Dirección       | Pin ESP32 | Pin L298N | Descripción                  |
+|-----------|-----------------|-----------|-----------|------------------------------|
+| Motor X   | X_Right         | GPIO 14   | IN1       | Movimiento hacia la derecha  |
+| Motor X   | X_Left          | GPIO 27   | IN2       | Movimiento hacia la izquierda|
+| Motor Y   | Y_Up            | GPIO 25   | IN3       | Movimiento hacia arriba      |
+| Motor Y   | Y_Down          | GPIO 33   | IN4       | Movimiento hacia abajo       |
+| Motor Z   | Z_Out           | GPIO 4    | IN1       | Baja el eje Z                |
+| Motor Z   | Z_In            | GPIO 5    | IN2       | Sube el eje Z                |
 
-| Nombre      | Dirección | Tipo  | Descripción                                  |
-|-------------|-----------|-------|----------------------------------------------|
-| X_Right     | %QX0.0    | BOOL  | Motor X, sentido derecha                     |
-| X_Left      | %QX0.1    | BOOL  | Motor X, sentido izquierda                   |
-| Y_Up        | %QX0.2    | BOOL  | Motor Y sube                                 |
-| Y_Down      | %QX0.3    | BOOL  | Motor Y baja (controlado por temporizador)   |
-| Z_Out       | %QX0.4    | BOOL  | Motor Z expande                              |
-| Z_In        | %QX0.5    | BOOL  | Motor Z retrae                               |
-| VacuumMotor | %QX0.6    | BOOL  | Motor azul de vacío (succión)                |
+---
 
-## Banderas internas de secuencia
+### Vacuum (Bomba o válvula de succión)
 
-| Nombre | Tipo | Descripción                                    |
-|--------|------|------------------------------------------------|
-| SEQ1   | BOOL | Mover eje X hacia derecha hasta FC             |
-| SEQ2   | BOOL | Expandir eje Z mediante temporizador           |
-| SEQ3   | BOOL | Bajar eje Y mediante temporizador              |
-| SEQ4   | BOOL | Encender vacío                                 |
-| SEQ5   | BOOL | Subir eje Y hasta fin de carrera superior      |
-| SEQ6   | BOOL | Giro cronometrado del eje X                    |
-| SEQ7   | BOOL | Segunda bajada del eje Y mediante temporizador |
-| SEQ8   | BOOL | Apagar vacío                                   |
-| SEQ9   | BOOL | Retraer eje Z hasta fin de carrera retraído    |
+| Función       | Pin ESP32 | Conexión            |
+|---------------|-----------|---------------------|
+| VacuumMotor   | GPIO 23   | Entrada del relé    |
 
-## Flags y estados internos
+---
 
-| Nombre     | Tipo | Descripción                          |
-|------------|------|--------------------------------------|
-| ERROR      | BOOL | Indica error interno                 |
-| CycleStart | BOOL | Ciclo en marcha                      |
+### Finales de Carrera
 
+| Final de Carrera | Pin ESP32 | Descripción                       |
+|------------------|-----------|-----------------------------------|
+| FC_X_RIGHT       | GPIO 34   | Límite derecho del eje X          |
+| FC_X_LEFT        | GPIO 35   | Límite izquierdo del eje X        |
+| FC_Y_TOP         | GPIO 36   | Límite superior del eje Y         |
+| FC_Y_BOTTOM      | GPIO 39   | Límite inferior del eje Y         |
+| FC_Z_IN          | GPIO 21   | Límite interno del eje Z          |
+| FC_Z_OUT         | GPIO 22   | Límite externo del eje Z          |
+
+---
+
+### Alimentación (IMPORTANTE)
+
+| Elemento          | Conexión |
+|------------------|----------|
+| GND común        | ESP32 GND, L298N GND, Vacuum GND, fuente GND |
+| Motores          | Fuente 9–12V a los pines 12V de ambos L298N |
+| ESP32            | USB 5V o regulador aparte |
+
+---
+
+### Notas importantes
+
+- Todos los finales de carrera deben ir:  
+  *switch entre pin y GND* (con INPUT_PULLUP activado en código).  
+- Los ENA/ENB del L298N deben tener *jumper puesto* (habilitados).  
+- El VacuumMotor requiere *relé o MOSFET*, no se controla con el MT3608.  
+- *TODOS LOS GND DEBEN ESTAR UNIDOS*.
+# Comunicación mediante Modbus TCP
+
+La comunicación principal entre el sistema físico y el Gemelo Digital se realizó utilizando **Modbus TCP**, un protocolo industrial sencillo y confiable. Gracias a este protocolo fue posible que CODESYS enviara comandos a la ESP32 y, al mismo tiempo, recibiera la información de los sensores en tiempo casi real.
+
+## Cómo funciona en este proyecto
+
+- La **ESP32 actúa como servidor Modbus TCP**.  
+- CODESYS funciona como **cliente Modbus**, solicitando o escribiendo información.  
+- Cada motor del robot está asociado a un **coil**, que funciona como un interruptor digital.  
+- Cada final de carrera está asociado a un **discrete input**, que reporta el estado de los sensores.  
+
+Cuando CODESYS activa un coil, la ESP32 mueve el motor correspondiente.  
+Cuando un sensor cambia de estado, la ESP32 actualiza un input para que CODESYS pueda avanzar con la secuencia.
+
+## Ventajas obtenidas
+
+- Comunicación simple y estable.  
+- Baja latencia (22–40 ms).  
+- Sincronización fluida entre el prototipo físico y el Gemelo Digital.  
+- Compatibilidad natural con CODESYS y ESP32.  
+
+
+# Rol de la ESP32 como Gateway del Sistema
+
+La ESP32 cumplió un papel central dentro de la arquitectura del proyecto: fue el **gateway** encargado de conectar el robot físico con el entorno digital.
+
+## Funciones principales
+
+- Recibir las órdenes desde CODESYS mediante Modbus TCP.  
+- Activar los motores, la válvula de vacío y el relay según los comandos recibidos.  
+- Leer los estados de los finales de carrera y enviarlos de vuelta a CODESYS.  
+- Mantener sincronía entre lo que sucede físicamente y lo que se ve en el Gemelo Digital.  
+
+## Importancia en el sistema
+
+Sin la ESP32, el prototipo no podría conectarse al PLC emulado ni transmitir sus estados.  
+Gracias a ella, el robot se convierte en una estación inteligente capaz de comunicarse con:
+
+- CODESYS  
+- Otros equipos de la fábrica inteligente  
+
+# Comunicación con la nube mediante MQTT (Ubidots)
+
+Además de la comunicación local entre CODESYS y la ESP32, el sistema también se conectó a la nube utilizando el protocolo **MQTT**, enviando los datos del robot a la plataforma **Ubidots**. MQTT es un protocolo ligero pensado para IoT, ideal cuando se quiere transmitir información rápidamente sin consumir muchos recursos. En este proyecto se utilizó para enviar variables importantes como el estado del ciclo, los movimientos del robot y los eventos de proceso completado.
+
+La ESP32 fue configurada para publicar datos en un tópico MQTT y, al mismo tiempo, suscribirse a un tópico donde Ubidots envía comandos como *Start* o *Stop*. Esto permitió controlar el robot desde un panel en la nube y visualizar en tiempo casi real si los motores estaban activados, si el vacío estaba encendido y en qué parte del ciclo se encontraba el sistema.
+
+El uso de MQTT con Ubidots permitió integrar el prototipo dentro de un entorno IIoT completo, ofreciendo monitoreo remoto, registro de datos y la posibilidad de conectar el robot con otros equipos de la fábrica inteligente. Gracias a esta comunicación, el robot no solo funcionó localmente, sino que pudo ser observado y operado desde cualquier lugar con acceso a Internet.
+
+# Control de Motores mediante Puente H (L298N)
+
+El movimiento del robot de vacío se logró gracias al uso de un **Puente H L298N**, encargado de controlar los motores de corriente continua que mueven los ejes del robot.
+
+## Cómo funciona
+
+El L298N recibe señales de la ESP32 (de bajo voltaje) y las transforma en la potencia necesaria para controlar los motores Fischertechnik de 9V.  
+Este módulo permitió manejar cada motor en dos sentidos (adelante y atrás), según la secuencia del Gemelo Digital.
+
+## Conexión con el sistema
+
+- Cada eje del robot (X, Y y Z) se conectó a un canal del L298N.  
+- La ESP32 controla los pines IN1, IN2, IN3 e IN4 para definir el sentido de giro de cada motor.  
+- El voltaje de alimentación del motor (9 V) entra directamente al L298N, evitando dañar la ESP32.  
+
+## Por qué fue necesario
+
+- Permite controlar motores DC de manera segura.  
+- Aísla eléctricamente la ESP32 del voltaje del motor.  
+- Proporciona el torque suficiente para mover los ejes del robot.  
+- Facilita el control secuencial del movimiento en pick-and-place.
 
 # Diagrama eléctrico
 
@@ -206,15 +283,26 @@ Cada elemento gráfico corresponde a un componente del prototipo:
 La HMI permite:  
 1. **Monitorear en tiempo real** el estado de cada sensor y motor.  
 2. **Visualizar la secuencia automática** de movimiento de los ejes.  
-3. **Identificar fallas o interrupciones**, ya que el sistema muestra cuando un final de carrera no responde o cuando un motor no completa su recorrido.  
-
+3. **Identificar fallas o interrupciones**, ya que el sistema muestra cuando un final de carrera no responde o cuando un motor no completa su recorrido. 
+ 
 ### Eje vertical activado 
+
+![WhatsApp Image 2025-10-03 at 09 56 44_9b8f6f21](https://github.com/user-attachments/assets/8eddd3c7-e40e-47e1-8246-18783ac04a21)
 
 ### Eje horizontal activado
 
+![WhatsApp Image 2025-10-03 at 09 56 30_63932233](https://github.com/user-attachments/assets/5f687eef-5f15-470a-ba64-3d6ae0c238d3)
+
+
 ### Rotación en eje X activado 
 
+![WhatsApp Image 2025-10-03 at 09 56 14_6838a501](https://github.com/user-attachments/assets/1c37fce9-b652-4bad-a426-6a0322545244)
+
+
 ### Succión con la copa y controlador activado
+
+![WhatsApp Image 2025-10-03 at 10 00 34_b83e9787](https://github.com/user-attachments/assets/014c5384-2556-4456-b131-4b0709447362)
+
 
 # Diagrama eléctrico del circuito 
 
@@ -222,6 +310,7 @@ La HMI permite:
 
 #### Prueba de funcionamiento fines de carrera
 
+![WhatsApp Image 2025-11-21 at 08 08 45_df40cfc3](https://github.com/user-attachments/assets/1bbde0b5-2217-45fb-ba13-733acb340e41)
 
 # Funcionamiento de cada pieza
 
@@ -241,6 +330,8 @@ Durante el desarrollo se enfrentaron diversos desafíos que enriquecieron el apr
 
 - Se quemó la ESP32: debido a una mala conexión que se generó con la fuente de poder en donde, se le enviaron 9V al pin de 3.3V, se quemó la ESP32, sin emabrgo no fue totalmente sino solamente de una parte ya que el computador si reconocía la ESP y si se prendía, lo cual nos costó una cantidad importante de tiempo.
 
+- Utilizamos dos Puente H para los 4 motores y su funcionamiento sin emabrgo, uno de ellos no servía lo que nos retrasó para poder implementar nuestra solución.
+
 - Conexiones de sensores y actuadores: fue necesario identificar la forma de los movimientos secuenciales para el sistema ya que por motivos técnicos no era posible hacer que todo funcionara al mismo tiempo, entonces se necesitó encontrar la forma de que los movimientos fueran secuenciales para demostrar sus diferente comportamientos, y así lograr que los tres equipos en la clase sirvieran de forma correcta entre ellos.
 
 - Representación fiel del prototipo físico: Lograr que el diseño en pantalla reflejara de manera clara la posición de los sensores, motores y el sistema de vacío, evitando confusiones con el montaje real.
@@ -258,7 +349,7 @@ Estos retos, aunque fueron significativos, fortalecieron el desarrollo del proye
 
 ### Esquemático eléctrico general
 
-### Mapa de pines y conexiones del ESP32
+
 
 # Video demostrativo - Funcionamiento del sistema
 
@@ -275,7 +366,12 @@ Estos retos, aunque fueron significativos, fortalecieron el desarrollo del proye
 
 ### Fotos del montaje físico
 
----
+![WhatsApp Image 2025-11-21 at 08 08 45_b61c2452](https://github.com/user-attachments/assets/abd7c785-5ae1-425e-b2aa-2b32317608e5)
+
+------
+
+![WhatsApp Image 2025-11-21 at 08 44 04_e1c88c9c](https://github.com/user-attachments/assets/69a1ab36-941d-4033-baf9-8736c50d3aed)
+
 
 ## Resultados
 
@@ -297,6 +393,9 @@ Estos retos, aunque fueron significativos, fortalecieron el desarrollo del proye
 - Respuesta a señales de otros robots de la línea.
 
 ---
+
+
+# Video demostrativo del sistema
 
 
 
@@ -356,7 +455,6 @@ Definición de condiciones de operación seguras y estados iniciales (Vacio_Off 
 
 
 
-# Video demostrativo del sistema
 
 
  
