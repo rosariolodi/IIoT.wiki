@@ -387,11 +387,6 @@ Durante el desarrollo se enfrentaron diversos desafíos que enriquecieron el apr
 Estos retos, aunque fueron significativos, fortalecieron el desarrollo del proyecto y permitieron valorar la importancia de la planificación, creatividad y perseverancia en entornos de ingeniería.
 
 
-
-# Video demostrativo - Funcionamiento del sistema
-
-
-
 # Configuración experimental, resultados y análisis
 
 ## Configuración experimental
