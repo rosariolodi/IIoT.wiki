@@ -147,21 +147,7 @@ Variables enviadas a Ubidots:
 
 ---
 
-# 4. Autoevaluación del protocolo de pruebas
-
-| Prueba | Resultado | Comentario |
-|--------|-----------|------------|
-| Movimiento eje X | ✔ | Detención segura por fin de carrera |
-| Movimiento eje Y | ✔ | Dos movimientos controlados por temporizadores |
-| Movimiento eje Z | ✔ | Timeout operativo implementado |
-| Activación de vacío | ✔ | Relay estable |
-| Comunicación Modbus | ✔ | Sin pérdidas de paquetes |
-| HMI | ✔ | Muestra estados coherentes |
-| Ubidots | ✔ | Control remoto confiable |
-| Integración con otros robots | ✔ | Sin interferencias ni mensajes duplicados |
-
-
-# 5. Conclusiones, retos y trabajo futuro
+# 4. Conclusiones, retos y trabajo futuro
 
 ## Conclusiones
 - Se implementó un **Gemelo Digital real**, conectando hardware físico, PLC virtual, gateway ESP32 y la nube.  
@@ -185,30 +171,10 @@ _(Agregar luego las referencias utilizadas por el equipo.)_
 
 ---
 
-# 6. Anexos
-
-### Código CODESYS
-
-### Código ESP32
-
-### Diagramas UML
-
-### Esquemático eléctrico
-
-
-# 7. Video demostrativo del sistema
 
 
 
-# Roles y contribuciones del equipo
-
-| Integrante | Contribuciones |
-|------------|----------------|
-| Integrante 1 | Ensamble físico, puente H, cableado, válvula |
-| Integrante 2 | Programación CODESYS, SFC, HMI |
-| Integrante 3 | Programación ESP32, Modbus TCP |
-| Integrante 4 | Dashboard Ubidots, integración en nube |
-| Todos | Pruebas, integración, documentación y video |
+# 5. Video demostrativo del sistema
 
 
  
