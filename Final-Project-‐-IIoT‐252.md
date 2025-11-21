@@ -171,6 +171,12 @@ El control del robot de vacío se basa en un conjunto de **variables globales** 
 | ERROR      | BOOL | Indica error interno                 |
 | CycleStart | BOOL | Ciclo en marcha                      |
 
+
+# Diagrama eléctrico
+
+![WhatsApp Image 2025-11-21 at 00 19 28_46122712](https://github.com/user-attachments/assets/657581f2-7b63-42ce-9719-d129c8bc0a16)
+
+
 ## Arquitectura propuesta
 
 ### Arquitectura Hardware
