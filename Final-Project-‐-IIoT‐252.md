@@ -21,6 +21,8 @@ El proyecto se justifica por su valor educativo, su alineación con tecnologías
 
 # 2. Solución propuesta
 
+La solución propuesta consistió en el diseño e integración de un sistema físico–digital completo capaz de replicar el comportamiento real de un proceso industrial pick-and-place mediante un Gemelo Digital. Para esto, se combinó el robot de vacío Fischertechnik como modelo físico, un PLC emulado en CODESYS como controlador principal, un ESP32 funcionando como gateway industrial mediante Modbus TCP, y un dashboard IIoT en Ubidots para monitoreo y control remoto. La arquitectura desarrollada permite que cada acción física —movimiento de motores, activación de la válvula de vacío, detección por finales de carrera— se refleje de inmediato en el modelo digital, y que comandos enviados desde la nube puedan activar el sistema de manera segura. Esta integración, sumada a la interoperabilidad con otros equipos en la fábrica inteligente, materializa un flujo industrial real donde el robot se convierte en una estación conectada, sincronizada y supervisada tanto local como remotamente.
+
 ## 2.1 Restricciones de diseño
 
 ### Técnicas
@@ -125,7 +127,7 @@ Variables enviadas a Ubidots:
 - Dashboard en Ubidots para monitoreo remoto.  
 - Pruebas de sincronización físico–digital.  
 
-### 📌 Fotos del montaje físico (Título para insertar imágenes)
+### Fotos del montaje físico (Título para insertar imágenes)
 **_(Aquí insertar fotos del robot completo y las conexiones)_**
 
 ---
@@ -164,7 +166,6 @@ Variables enviadas a Ubidots:
 | Ubidots | ✔ | Control remoto confiable |
 | Integración con otros robots | ✔ | Sin interferencias ni mensajes duplicados |
 
----
 
 # 5. Conclusiones, retos y trabajo futuro
 
@@ -192,21 +193,16 @@ _(Agregar luego las referencias utilizadas por el equipo.)_
 
 # 6. Anexos
 
-### 📁 Código CODESYS (Título para agregar archivo o bloque de código)
-**_(Inserta aquí el código en ST, Ladder y SFC)_**
+### Código CODESYS
 
-### 📁 Código ESP32 (Título para agregar archivo o bloque de código)
-**_(Inserta aquí el código del servidor Modbus)_**
+### Código ESP32
 
-### 📁 Diagramas UML (Título para agregar archivo o imagen)
-**_(Insertar diagramas aquí)_**
+### Diagramas UML
 
-### 📁 Esquemático eléctrico (Título para agregar imagen)
-**_(Insertar diagrama eléctrico completo)_**
+### Esquemático eléctrico
 
 
-# 7. Video demostrativo del sistema (Título)
-**_(Aquí insertar el video de 10 minutos)_**
+# 7. Video demostrativo del sistema
 
 
 
