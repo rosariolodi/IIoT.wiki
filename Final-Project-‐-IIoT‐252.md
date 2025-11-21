@@ -1,4 +1,4 @@
-# Proyecto Final – Vacuum Gripper Robot con Gemelo Digital (DT)  
+# Vacuum Gripper Robot con Gemelo Digital (DT)  
 ### IIoT — Universidad de La Sabana (2025-2)
 
 ---
