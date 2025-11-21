@@ -38,14 +38,14 @@ La solución propuesta consistió en el diseño e integración de un sistema fí
 - Se incorporaron principios básicos de **ISO 13849-1**: finales de carrera, tiempo máximo por etapa, paros seguros.
 
 ### Espacio
-- El robot ocupa una base reducida, por lo que la electrónica se distribuyó debajo para evitar interferencias mecánicas.
+- El robot ocupa una base reducida y por ser en movimiento era complejo lograr conexiones 100% exitosas sin interferencias mecánicas.
 
 ### Escalabilidad
 - La arquitectura permite agregar sensores adicionales, visión artificial, más actuadores y otros protocolos (MQTT, OPC UA).
 
 ### Temporales
 - El ciclo pick-and-place debía ser estable y reproducible en menos de 10 segundos.  
-- Todo el sistema físico–digital se construyó en menos de un mes.
+- Todo el sistema físico–digital se construyó en menos de un mes y con tiempo de espacio fisico reducido.
 
 ---
 
