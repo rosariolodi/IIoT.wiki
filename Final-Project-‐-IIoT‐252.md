@@ -258,6 +258,20 @@ Este módulo permitió manejar cada motor en dos sentidos (adelante y atrás), s
 
 ### Arquitectura Hardware
 
+# Código Arduino IDE para programación 
+
+
+![WhatsApp Image 2025-11-21 at 09 50 52_80b98d84](https://github.com/user-attachments/assets/fd36c6c2-010d-4bda-8b74-1c6b07c238fc)
+
+![WhatsApp Image 2025-11-21 at 09 51 19_32188b47](https://github.com/user-attachments/assets/d779e361-dc9c-4006-80cf-87439bee58c8)
+ 
+![WhatsApp Image 2025-11-21 at 09 51 39_fc4ffe75](https://github.com/user-attachments/assets/48dca7b8-83fd-414f-a718-e18541ef3bbc)
+
+![WhatsApp Image 2025-11-21 at 09 51 57_624cd769](https://github.com/user-attachments/assets/f05e7725-f380-4bd7-95a0-9e62faf7417a)
+
+![WhatsApp Image 2025-11-21 at 09 52 16_c8dc746e](https://github.com/user-attachments/assets/48800baa-05e1-402c-bcbf-0d08dab6167f)
+
+
 
 # Diagrama Ladder (CODESYS)
 
@@ -266,23 +280,29 @@ Cuando se acciona el botón **StopButton**, se ejecuta un reset sobre todas las 
 Además, se resetea la bandera `CycleStart` y se activa la variable `ERROR`, indicando que el sistema ha sido detenido manualmente y que requiere ser reiniciado para continuar con la operación. 
 
 ![Imagen de WhatsApp 2025-11-21 a las 09 20 50_29e32e4f](https://github.com/user-attachments/assets/634a21f1-4f40-4251-8ce9-8a41e1bc1c6b)
+
 Esta parte del ladder implementa el paro total del sistema. Cuando se activa StopButton, se resetean todas las etapas de la secuencia (SEQ1 a SEQ10), se apagan todos los comandos de movimiento (X_Right_CMD, Y_Up_CMD, Z_In_CMD, etc.) y también el vacío. Su propósito es llevar el robot a un estado seguro sin importar en qué punto del ciclo estaba. Es un "panic reset" que deja la operación totalmente detenida.
 
 ![Imagen de WhatsApp 2025-11-21 a las 09 21 02_642efd19](https://github.com/user-attachments/assets/18b0444e-5f05-4948-8feb-dbe2ee20fac9)
+
 En esta sección, al presionar StartButton, comienza el ciclo automático activando CycleStart y la etapa SEQ1. La primera acción del robot es bajar el eje Y mediante Y_Down_CMD hasta que el sensor FC_Y_BOTTOM confirma la posición. Luego la secuencia avanza a SEQ2, donde se activa el vacío para agarrar la pieza. Después continúa con SEQ3, donde el robot comienza a elevar nuevamente el eje Y. Esta parte establece el inicio completo del proceso de agarre.
 
 ![Imagen de WhatsApp 2025-11-21 a las 09 21 23_5399b922](https://github.com/user-attachments/assets/abc7280a-a3ec-4361-a771-2df100edd812)
+
 Aquí el robot, desde SEQ3, sigue subiendo el eje Y (Y_Up_CMD) hasta llegar al sensor FC_Y_TOP. Al cumplirse la condición, se activa SEQ4, que mueve el eje X hacia la derecha (X_Right_CMD) hasta alcanzar FC_X_RIGHT. Una vez allí, la etapa SEQ5 inicia el movimiento del eje Z hacia afuera mediante Z_Out_CMD. Esta parte representa el traslado horizontal del robot hacia la ubicación donde soltará la pieza.
 
 ![Imagen de WhatsApp 2025-11-21 a las 09 21 39_85927d8b](https://github.com/user-attachments/assets/c25f31b6-4b04-42a8-a99c-a2c9ce6476f7)
+
 En esta parte, la secuencia continúa con la extensión del eje Z hasta FC_Z_OUT, luego SEQ6 baja Y hasta FC_Y_BOTTOM, SEQ7 sube Y nuevamente y SEQ8 prepara la transición final. Finalmente SEQ9 retrae el eje Z (Z_In_CMD) para dejar el actuador en posición segura. Esta sección completa la operación de depósito y regreso del robot a su posición inicial.
 
 
 ![Imagen de WhatsApp 2025-11-21 a las 08 57 15_78a09556](https://github.com/user-attachments/assets/aef4e59e-341c-4564-b413-835d7252e498)
+
 Esta parte del ladder se encarga de actualizar las posiciones del gemelo digital en la visualización. Cada vez que un comando interno de movimiento se activa (como X_Right_CMD, Y_Up_CMD o Z_Out_CMD), se usa un bloque ADD o SUB para sumar o restar velocidad a la posición actual del eje. De esta forma, X_Pos, Y_Pos y Z_Pos cambian en tiempo real y permiten que los elementos del gemelo se desplacen suavemente en pantalla siguiendo los movimientos que ejecuta la secuencia del PLC.
 
 
 ![Imagen de WhatsApp 2025-11-21 a las 08 57 31_95a09591](https://github.com/user-attachments/assets/80df57ee-77e2-4263-8736-189fa63cff3e)
+
 En esta sección, los comandos internos generados por la lógica de secuencias se traducen en señales físicas hacia los motores y actuadores reales. Cada red del ladder conecta un comando interno (como X_Right_CMD, Y_Down_CMD o Vacuum_CMD) con su salida correspondiente (X_Right, Y_Down, VacuumMotor), permitiendo que el robot real o la maqueta se mueva igual que en el gemelo digital. Esta parte garantiza que la lógica interna del PLC tenga efecto directo sobre los motores mediante el puente H y los actuadores conectados.
 
 
@@ -324,8 +344,6 @@ La HMI permite:
 ![WhatsApp Image 2025-10-03 at 10 00 34_b83e9787](https://github.com/user-attachments/assets/014c5384-2556-4456-b131-4b0709447362)
 
 
-# Diagrama eléctrico del circuito 
-
 # Pruebas del funcionamiento
 
 #### Prueba de funcionamiento fines de carrera
@@ -352,6 +370,8 @@ Durante el desarrollo se enfrentaron diversos desafíos que enriquecieron el apr
 
 - Utilizamos dos Puente H para los 4 motores y su funcionamiento sin emabrgo, uno de ellos no servía lo que nos retrasó para poder implementar nuestra solución.
 
+- Mal utilización de los circuitos, se estaban conectando mal algunos circuitos
+
 - Conexiones de sensores y actuadores: fue necesario identificar la forma de los movimientos secuenciales para el sistema ya que por motivos técnicos no era posible hacer que todo funcionara al mismo tiempo, entonces se necesitó encontrar la forma de que los movimientos fueran secuenciales para demostrar sus diferente comportamientos, y así lograr que los tres equipos en la clase sirvieran de forma correcta entre ellos.
 
 - Representación fiel del prototipo físico: Lograr que el diseño en pantalla reflejara de manera clara la posición de los sensores, motores y el sistema de vacío, evitando confusiones con el montaje real.
@@ -365,9 +385,6 @@ Durante el desarrollo se enfrentaron diversos desafíos que enriquecieron el apr
 - Disponibilidad de tiempo y recursos en el laboratorio: la imposibilidad de retirar los kits y la coincidencia con clases en el mismo salón dificultaron el acceso a fichas y el avance continuo del montaje.
 
 Estos retos, aunque fueron significativos, fortalecieron el desarrollo del proyecto y permitieron valorar la importancia de la planificación, creatividad y perseverancia en entornos de ingeniería.
-## Esquemático de hardware
-
-### Esquemático eléctrico general
 
 
 
