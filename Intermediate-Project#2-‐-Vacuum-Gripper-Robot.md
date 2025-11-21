@@ -232,7 +232,7 @@ El diagrama eléctrico mostrado corresponde a la validación física del robot d
 En él se observa la conexión de los **pulsadores Start y Stop**, que permiten el control manual del ciclo, así como la distribución de la energía hacia los diferentes **motores de giro, eje Y, eje X y eje Z, la bomba de vacío**. Cada motor está protegido y gobernado mediante interruptores que simulan la lógica secuencial del PLC, permitiendo comprobar el funcionamiento de los actuadores sin necesidad del controlador programable.  
 De esta manera, el circuito asegura que los movimientos puedan ejecutarse en orden, validando la secuencia de trabajo y la respuesta de los componentes antes de implementar el programa definitivo en CODESYS.
 
-<img width="500" height="600" alt="image" src="https://github.com/user-attachments/assets/fc7d194f-d3b9-4e59-a939-e0b5c32fe6c1" />
+![WhatsApp Image 2025-11-21 at 00 19 28_46122712](https://github.com/user-attachments/assets/4f654b25-fdcd-4161-8b20-d3063039724a)
  
 # Pruebas del funcionamiento
 
