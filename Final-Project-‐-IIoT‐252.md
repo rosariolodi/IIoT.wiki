@@ -366,9 +366,9 @@ La HMI permite:
 
 Durante el desarrollo se enfrentaron diversos desafíos que enriquecieron el aprendizaje:
 
-- Se quemó la ESP32: debido a una mala conexión que se generó con la fuente de poder en donde, se le enviaron 9V al pin de 3.3V, se quemó la ESP32, sin emabrgo no fue totalmente sino solamente de una parte ya que el computador si reconocía la ESP y si se prendía, lo cual nos costó una cantidad importante de tiempo.
+- Se quemó la ESP32: debido a una mala conexión que se generó con la fuente de poder en donde, se le enviaron 9V al pin de 3.3V, se quemó la ESP32, sin embargo no fue totalmente sino solamente de una parte ya que el computador si reconocía la ESP y si se prendía, lo cual nos costó una cantidad importante de tiempo.
 
-- Utilizamos dos Puente H para los 4 motores y su funcionamiento sin emabrgo, uno de ellos no servía lo que nos retrasó para poder implementar nuestra solución.
+- Se utilizo un relé que nunca funciono para la válvula, y debimos implementar otro puente h para esa conexión y tuvimos problemas de voltaje.
 
 - Mal utilización de los circuitos, se estaban conectando mal algunos circuitos
 
