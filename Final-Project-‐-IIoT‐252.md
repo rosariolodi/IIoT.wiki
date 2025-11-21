@@ -88,24 +88,19 @@ Variables enviadas a Ubidots:
 
 ## 2.4 Diagramas UML
 
-### Diagrama de secuencia (Título para insertar imagen)
-**_(Aquí insertar imagen del diagrama de secuencia)_**
+### Diagrama de secuencia
 
-### Diagrama de actividades (Título para insertar imagen)
-**_(Aquí insertar imagen del diagrama de actividades)_**
+### Diagrama de actividades
 
-### Diagrama de bloques UML (Título para insertar imagen)
-**_(Aquí insertar imagen del diagrama de bloques)_**
+### Diagrama de bloques UML
 
 ---
 
 ## 2.5 Esquemático de hardware
 
-### Esquemático eléctrico general (Título para insertar imagen)
-**_(Aquí insertar el esquemático completo con ESP32, puente H y relays)_**
+### Esquemático eléctrico general
 
-### Mapa de pines y conexiones del ESP32 (Título para insertar imagen)
-**_(Aquí insertar tabla o diagrama de pines)_**
+### Mapa de pines y conexiones del ESP32
 
 ---
 
@@ -127,8 +122,7 @@ Variables enviadas a Ubidots:
 - Dashboard en Ubidots para monitoreo remoto.  
 - Pruebas de sincronización físico–digital.  
 
-### Fotos del montaje físico (Título para insertar imágenes)
-**_(Aquí insertar fotos del robot completo y las conexiones)_**
+### Fotos del montaje físico
 
 ---
 
