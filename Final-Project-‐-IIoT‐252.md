@@ -265,6 +265,13 @@ El siguiente diagrama en Ladder representa la lógica de paro del sistema.
 Cuando se acciona el botón **StopButton**, se ejecuta un reset sobre todas las banderas de secuencia ("SEQ1" a "SEQ9"), así como sobre las salidas asociadas a los motores ("X_Right", "X_Left", "Y_Up", "Y_Down", "Z_Out", "Z_In", "VacuumMotor"). De esta forma, cualquier movimiento en curso se detiene inmediatamente y el ciclo queda interrumpido.  
 Además, se resetea la bandera `CycleStart` y se activa la variable `ERROR`, indicando que el sistema ha sido detenido manualmente y que requiere ser reiniciado para continuar con la operación. 
 
+![Imagen de WhatsApp 2025-11-21 a las 08 57 15_78a09556](https://github.com/user-attachments/assets/aef4e59e-341c-4564-b413-835d7252e498)
+Esta parte del ladder se encarga de actualizar las posiciones del gemelo digital en la visualización. Cada vez que un comando interno de movimiento se activa (como X_Right_CMD, Y_Up_CMD o Z_Out_CMD), se usa un bloque ADD o SUB para sumar o restar velocidad a la posición actual del eje. De esta forma, X_Pos, Y_Pos y Z_Pos cambian en tiempo real y permiten que los elementos del gemelo se desplacen suavemente en pantalla siguiendo los movimientos que ejecuta la secuencia del PLC.
+
+
+![Imagen de WhatsApp 2025-11-21 a las 08 57 31_95a09591](https://github.com/user-attachments/assets/80df57ee-77e2-4263-8736-189fa63cff3e)
+En esta sección, los comandos internos generados por la lógica de secuencias se traducen en señales físicas hacia los motores y actuadores reales. Cada red del ladder conecta un comando interno (como X_Right_CMD, Y_Down_CMD o Vacuum_CMD) con su salida correspondiente (X_Right, Y_Down, VacuumMotor), permitiendo que el robot real o la maqueta se mueva igual que en el gemelo digital. Esta parte garantiza que la lógica interna del PLC tenga efecto directo sobre los motores mediante el puente H y los actuadores conectados.
+
 
 # Demostración de HMI en CODESYS 
 
