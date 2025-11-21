@@ -265,6 +265,19 @@ El siguiente diagrama en Ladder representa la lógica de paro del sistema.
 Cuando se acciona el botón **StopButton**, se ejecuta un reset sobre todas las banderas de secuencia ("SEQ1" a "SEQ9"), así como sobre las salidas asociadas a los motores ("X_Right", "X_Left", "Y_Up", "Y_Down", "Z_Out", "Z_In", "VacuumMotor"). De esta forma, cualquier movimiento en curso se detiene inmediatamente y el ciclo queda interrumpido.  
 Además, se resetea la bandera `CycleStart` y se activa la variable `ERROR`, indicando que el sistema ha sido detenido manualmente y que requiere ser reiniciado para continuar con la operación. 
 
+![Imagen de WhatsApp 2025-11-21 a las 09 20 50_29e32e4f](https://github.com/user-attachments/assets/634a21f1-4f40-4251-8ce9-8a41e1bc1c6b)
+Esta parte del ladder implementa el paro total del sistema. Cuando se activa StopButton, se resetean todas las etapas de la secuencia (SEQ1 a SEQ10), se apagan todos los comandos de movimiento (X_Right_CMD, Y_Up_CMD, Z_In_CMD, etc.) y también el vacío. Su propósito es llevar el robot a un estado seguro sin importar en qué punto del ciclo estaba. Es un "panic reset" que deja la operación totalmente detenida.
+
+![Imagen de WhatsApp 2025-11-21 a las 09 21 02_642efd19](https://github.com/user-attachments/assets/18b0444e-5f05-4948-8feb-dbe2ee20fac9)
+En esta sección, al presionar StartButton, comienza el ciclo automático activando CycleStart y la etapa SEQ1. La primera acción del robot es bajar el eje Y mediante Y_Down_CMD hasta que el sensor FC_Y_BOTTOM confirma la posición. Luego la secuencia avanza a SEQ2, donde se activa el vacío para agarrar la pieza. Después continúa con SEQ3, donde el robot comienza a elevar nuevamente el eje Y. Esta parte establece el inicio completo del proceso de agarre.
+
+![Imagen de WhatsApp 2025-11-21 a las 09 21 23_5399b922](https://github.com/user-attachments/assets/abc7280a-a3ec-4361-a771-2df100edd812)
+Aquí el robot, desde SEQ3, sigue subiendo el eje Y (Y_Up_CMD) hasta llegar al sensor FC_Y_TOP. Al cumplirse la condición, se activa SEQ4, que mueve el eje X hacia la derecha (X_Right_CMD) hasta alcanzar FC_X_RIGHT. Una vez allí, la etapa SEQ5 inicia el movimiento del eje Z hacia afuera mediante Z_Out_CMD. Esta parte representa el traslado horizontal del robot hacia la ubicación donde soltará la pieza.
+
+![Imagen de WhatsApp 2025-11-21 a las 09 21 39_85927d8b](https://github.com/user-attachments/assets/c25f31b6-4b04-42a8-a99c-a2c9ce6476f7)
+En esta parte, la secuencia continúa con la extensión del eje Z hasta FC_Z_OUT, luego SEQ6 baja Y hasta FC_Y_BOTTOM, SEQ7 sube Y nuevamente y SEQ8 prepara la transición final. Finalmente SEQ9 retrae el eje Z (Z_In_CMD) para dejar el actuador en posición segura. Esta sección completa la operación de depósito y regreso del robot a su posición inicial.
+
+
 ![Imagen de WhatsApp 2025-11-21 a las 08 57 15_78a09556](https://github.com/user-attachments/assets/aef4e59e-341c-4564-b413-835d7252e498)
 Esta parte del ladder se encarga de actualizar las posiciones del gemelo digital en la visualización. Cada vez que un comando interno de movimiento se activa (como X_Right_CMD, Y_Up_CMD o Z_Out_CMD), se usa un bloque ADD o SUB para sumar o restar velocidad a la posición actual del eje. De esta forma, X_Pos, Y_Pos y Z_Pos cambian en tiempo real y permiten que los elementos del gemelo se desplacen suavemente en pantalla siguiendo los movimientos que ejecuta la secuencia del PLC.
 
