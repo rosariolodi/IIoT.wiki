@@ -70,7 +70,7 @@ Los antecedentes revisados demuestran que la automatización con grippers de vac
 
 # 4. Resumen general
 
-Este proyecto presenta la idea del desarrollo de un **Gemelo Digital (Digital Twin)** del proceso pick-and-place mediante un robot con pinza de vacío Fischertechnik. **Debido a problemas técnicos no se cumplio con la integración de los componentes, pero si de cada uno. Se expresará como si se hubiera implementado ya que era el objetivo del proyecto. **
+Este proyecto presenta la idea del desarrollo de un **Gemelo Digital (Digital Twin)** del proceso pick-and-place mediante un robot con pinza de vacío Fischertechnik. **Debido a problemas técnicos no se cumplio con la integración de los componentes, pero si de cada uno. Se expresará como si se hubiera implementado ya que era el objetivo del proyecto.**
 
 El sistema integra:
 
@@ -220,16 +220,6 @@ Gracias a ella, el robot se convierte en una estación inteligente capaz de comu
 - CODESYS  
 - Otros equipos de la fábrica inteligente  
 
-# Comunicación con la nube mediante MQTT (Ubidots)
-
-Además de la comunicación local entre CODESYS y la ESP32, el sistema también se conectó a la nube utilizando el protocolo **MQTT**, enviando los datos del robot a la plataforma **Ubidots**. MQTT es un protocolo ligero pensado para IoT, ideal cuando se quiere transmitir información rápidamente sin consumir muchos recursos. En este proyecto se utilizó para enviar variables importantes como el estado del ciclo, los movimientos del robot y los eventos de proceso completado.
-
-La ESP32 fue configurada para publicar datos en un tópico MQTT y, al mismo tiempo, suscribirse a un tópico donde Ubidots envía comandos como *Start* o *Stop*. Esto permitió controlar el robot desde un panel en la nube y visualizar en tiempo casi real si los motores estaban activados, si el vacío estaba encendido y en qué parte del ciclo se encontraba el sistema.
-
-El uso de MQTT con Ubidots permitió integrar el prototipo dentro de un entorno IIoT completo, ofreciendo monitoreo remoto, registro de datos y la posibilidad de conectar el robot con otros equipos de la fábrica inteligente. Gracias a esta comunicación, el robot no solo funcionó localmente, sino que pudo ser observado y operado desde cualquier lugar con acceso a Internet.
-
-![WhatsApp Image 2025-11-21 at 20 21 16_661cb840](https://github.com/user-attachments/assets/0e41b9da-1f4f-4be0-a402-eedc2f816420)
-
 
 # Control de Motores mediante Puente H (L298N)
 
@@ -345,6 +335,16 @@ La HMI permite:
 
 ![WhatsApp Image 2025-10-03 at 10 00 34_b83e9787](https://github.com/user-attachments/assets/014c5384-2556-4456-b131-4b0709447362)
 
+
+# Comunicación con la nube mediante MQTT (Ubidots)
+
+Además de la comunicación local entre CODESYS y la ESP32, el sistema también se conectó a la nube utilizando el protocolo **MQTT**, enviando los datos del robot a la plataforma **Ubidots**. MQTT es un protocolo ligero pensado para IoT, ideal cuando se quiere transmitir información rápidamente sin consumir muchos recursos. En este proyecto se utilizó para enviar variables importantes como el estado del ciclo, los movimientos del robot y los eventos de proceso completado.
+
+La ESP32 fue configurada para publicar datos en un tópico MQTT y, al mismo tiempo, suscribirse a un tópico donde Ubidots envía comandos como *Start* o *Stop*. Esto permitió controlar el robot desde un panel en la nube y visualizar en tiempo casi real si los motores estaban activados, si el vacío estaba encendido y en qué parte del ciclo se encontraba el sistema.
+
+El uso de MQTT con Ubidots permitió integrar el prototipo dentro de un entorno IIoT completo, ofreciendo monitoreo remoto, registro de datos y la posibilidad de conectar el robot con otros equipos de la fábrica inteligente. Gracias a esta comunicación, el robot no solo funcionó localmente, sino que pudo ser observado y operado desde cualquier lugar con acceso a Internet.
+
+![WhatsApp Image 2025-11-21 at 20 21 16_661cb840](https://github.com/user-attachments/assets/0e41b9da-1f4f-4be0-a402-eedc2f816420)
 
 # Pruebas del funcionamiento
 
