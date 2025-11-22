@@ -70,7 +70,7 @@ Los antecedentes revisados demuestran que la automatización con grippers de vac
 
 # 4. Resumen general
 
-Este proyecto presenta la idea del desarrollo de un **Gemelo Digital (Digital Twin)** del proceso pick-and-place mediante un robot con pinza de vacío Fischertechnik. Debido a problemas técnicos no se cumplio con la integración de los componentes, pero si de cada uno. Se expresará como si se hubiera implementado ya que era el objetivo del proyecto. 
+Este proyecto presenta la idea del desarrollo de un **Gemelo Digital (Digital Twin)** del proceso pick-and-place mediante un robot con pinza de vacío Fischertechnik. **Debido a problemas técnicos no se cumplio con la integración de los componentes, pero si de cada uno. Se expresará como si se hubiera implementado ya que era el objetivo del proyecto. **
 
 El sistema integra:
 
@@ -490,3 +490,5 @@ Definición de condiciones de operación seguras y estados iniciales (Vacio_Off 
 [9] A. Singh, Guidelines for the design of robotic gripping systems, Technical Report, 2010.
 
 [10] F. Gabriel, M. Fahning, J. Meiners, F. Dietrich, and K. Dröder, "Modeling of vacuum grippers for the design of energy efficient vacuum-based handling processes," Production Engineering, vol. 14, no. 5, pp. 545–554, 2020.
+
+[11] OpenAI, "ChatGPT (GPT-5.1)," 2025. [Online]. Available: https://www.openai.com/
