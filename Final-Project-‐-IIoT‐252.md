@@ -70,7 +70,8 @@ Los antecedentes revisados demuestran que la automatización con grippers de vac
 
 # 4. Resumen general
 
-Este proyecto desarrolla un **Gemelo Digital (Digital Twin)** del proceso pick-and-place mediante un robot con pinza de vacío Fischertechnik.  
+Este proyecto presenta la idea del desarrollo de un **Gemelo Digital (Digital Twin)** del proceso pick-and-place mediante un robot con pinza de vacío Fischertechnik. Debido a problemas técnicos no se cumplio con la integración de los componentes, pero si de cada uno. Se expresará como si se hubiera implementado ya que era el objetivo del proyecto. 
+
 El sistema integra:
 
 - un **modelo físico real** (motores, válvula, finales de carrera),  
