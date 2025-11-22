@@ -254,9 +254,7 @@ Este módulo permitió manejar cada motor en dos sentidos (adelante y atrás), s
 ![WhatsApp Image 2025-11-21 at 00 19 28_46122712](https://github.com/user-attachments/assets/657581f2-7b63-42ce-9719-d129c8bc0a16)
 
 
-## Arquitectura propuesta
 
-### Arquitectura Hardware
 
 # Código Arduino IDE para programación 
 
@@ -405,7 +403,7 @@ Estos retos, aunque fueron significativos, fortalecieron el desarrollo del proye
 ![WhatsApp Image 2025-11-21 at 08 44 04_e1c88c9c](https://github.com/user-attachments/assets/69a1ab36-941d-4033-baf9-8736c50d3aed)
 
 
-## Resultados
+## Resultados Esperados
 
 ### Sincronización físico–digital
 - Latencia Modbus: **22–40 ms promedio**.  
@@ -425,6 +423,14 @@ Estos retos, aunque fueron significativos, fortalecieron el desarrollo del proye
 - Respuesta a señales de otros robots de la línea.
 
 ---
+
+### Uso de inteligencia artificial en el proyecto
+
+En el desarrollo del Vacuum Gripper Robot con Gemelo Digital se integró el uso de **inteligencia artificial en aproximadamente un 30% del proceso**, principalmente como herramienta de apoyo técnico y de optimización del flujo de trabajo. La IA (OPEN AI) se empleó para documentar y depurar código, generar explicaciones detalladas del funcionamiento de la arquitectura físico–digital, validar secuencias de control y mejorar la claridad de diagramas, descripciones y reportes técnicos. También se utilizó para analizar problemas de sincronización, proponer alternativas de diseño y simplificar la redacción de secciones complejas del informe, asegurando precisión conceptual sin perder rigurosidad. Aunque las decisiones de diseño, implementación y pruebas fueron realizadas manualmente, la IA funcionó como un **asistente de ingeniería** que aceleró el proceso de construcción del gemelo digital, mejoró la calidad de la documentación final y permitió mantener una estructura clara y coherente en todo el proyecto.
+
+# _**IMPORTANTE**_
+
+Si bien la arquitectura planteada contemplaba la integración completa entre **MQTT**, **Modbus TCP**, **CODESYS**, la **ESP32** y el Gemelo Digital, tal como se describe en este informe, diversas dificultades técnicas impidieron lograr la interconexión total de todos los componentes. Cada módulo —la comunicación Modbus, el control local desde CODESYS, la publicación en MQTT y el funcionamiento físico del robot— pudo desarrollarse y validarse de manera independiente, demostrando que la arquitectura era viable. Sin embargo, factores relacionados con limitaciones de tiempo, fallas de hardware y errores inesperados en la sincronización evitaron consolidar la solución final de extremo a extremo. Aun así, el funcionamiento individual de cada parte confirma que el diseño planteado era correcto y sienta la base para una futura integración completa. A lo largo del informe se expresa la idea y la implementación que se esperaba y queríamos lograr del proyecto.
 
 
 # Video demostrativo del sistema
@@ -483,12 +489,3 @@ Definición de condiciones de operación seguras y estados iniciales (Vacio_Off 
 [9] A. Singh, Guidelines for the design of robotic gripping systems, Technical Report, 2010.
 
 [10] F. Gabriel, M. Fahning, J. Meiners, F. Dietrich, and K. Dröder, "Modeling of vacuum grippers for the design of energy efficient vacuum-based handling processes," Production Engineering, vol. 14, no. 5, pp. 545–554, 2020.
-
-
-
-
-
-
-
- 
-
