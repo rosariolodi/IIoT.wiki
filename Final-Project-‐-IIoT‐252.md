@@ -228,6 +228,9 @@ La ESP32 fue configurada para publicar datos en un tópico MQTT y, al mismo tiem
 
 El uso de MQTT con Ubidots permitió integrar el prototipo dentro de un entorno IIoT completo, ofreciendo monitoreo remoto, registro de datos y la posibilidad de conectar el robot con otros equipos de la fábrica inteligente. Gracias a esta comunicación, el robot no solo funcionó localmente, sino que pudo ser observado y operado desde cualquier lugar con acceso a Internet.
 
+![WhatsApp Image 2025-11-21 at 20 21 16_661cb840](https://github.com/user-attachments/assets/0e41b9da-1f4f-4be0-a402-eedc2f816420)
+
+
 # Control de Motores mediante Puente H (L298N)
 
 El movimiento del robot de vacío se logró gracias al uso de un **Puente H L298N**, encargado de controlar los motores de corriente continua que mueven los ejes del robot.
